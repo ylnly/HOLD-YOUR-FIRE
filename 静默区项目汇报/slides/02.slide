@@ -1,0 +1,29 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 28 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 84 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>每一枪都有价格</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>核心决策</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', flex: 1, alignItems: 'center', gap: 48 }}>
+            <Box style={{ width: 360, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 130, fontWeight: 'bold', color: '#C05A2A', lineHeight: 1 }}>24</Text>
+                <Text style={{ fontSize: 19, color: '#E8E4DC', opacity: 0.6 }}>发子弹，全队共用，用完就没有</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 20 }}>
+                <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1.5 }}>
+                    开枪 +3 噪音　破门 +2　奔跑 +1　近战 +1
+                </Text>
+                <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.7, lineHeight: 1.9 }}>
+                    噪音攒满，翻一张尸潮卡。尸潮卡翻完，这一局基本就结束了。所以每个回合，四个玩家都在回答同一个问题。
+                </Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Box style={{ width: 44, height: 2, background: '#C05A2A' }} />
+                    <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.45 }}>
+                        用资源换安全，还是用风险换资源
+                    </Text>
+                </Box>
+            </Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>02 / 14</Text>
+</Slide>

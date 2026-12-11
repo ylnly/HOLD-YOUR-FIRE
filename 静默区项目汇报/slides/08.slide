@@ -1,0 +1,58 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 24 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 76 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>成本是怎么压下来的</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>单套 BOM · 1500 套档</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', flex: 1, gap: 40 }}>
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', paddingBottom: 8, borderBottom: '1px solid rgba(232,228,220,0.2)' }}>
+                    <Text style={{ flex: 1, fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>成本项</Text>
+                    <Text style={{ width: 130, fontSize: 14, color: '#E8E4DC', opacity: 0.45, textAlign: 'right' }}>单套（元）</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 11, paddingBottom: 11, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ flex: 1, fontSize: 16, color: '#E8E4DC' }}>卡牌 147 张</Text>
+                    <Text style={{ width: 130, fontSize: 16, color: '#E8E4DC', textAlign: 'right' }}>16.5</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 11, paddingBottom: 11, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ flex: 1, fontSize: 16, color: '#E8E4DC' }}>版图 + 计分板</Text>
+                    <Text style={{ width: 130, fontSize: 16, color: '#E8E4DC', textAlign: 'right' }}>11.0</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 11, paddingBottom: 11, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ flex: 1, fontSize: 16, color: '#E8E4DC' }}>纸板标记</Text>
+                    <Text style={{ width: 130, fontSize: 16, color: '#E8E4DC', textAlign: 'right' }}>6.0</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 11, paddingBottom: 11, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ flex: 1, fontSize: 16, color: '#E8E4DC' }}>骰子 6 颗</Text>
+                    <Text style={{ width: 130, fontSize: 16, color: '#E8E4DC', textAlign: 'right' }}>4.0</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 11, paddingBottom: 11, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ flex: 1, fontSize: 16, color: '#E8E4DC' }}>规则书</Text>
+                    <Text style={{ width: 130, fontSize: 16, color: '#E8E4DC', textAlign: 'right' }}>3.0</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 11, paddingBottom: 11, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ flex: 1, fontSize: 16, color: '#E8E4DC' }}>内衬 + 外盒</Text>
+                    <Text style={{ width: 130, fontSize: 16, color: '#E8E4DC', textAlign: 'right' }}>12.0</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 11, paddingBottom: 11, borderBottom: '1px solid rgba(232,228,220,0.2)' }}>
+                    <Text style={{ flex: 1, fontSize: 16, color: '#E8E4DC' }}>装配与损耗</Text>
+                    <Text style={{ width: 130, fontSize: 16, color: '#E8E4DC', textAlign: 'right' }}>5.5</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 14 }}>
+                    <Text style={{ flex: 1, fontSize: 19, fontWeight: 'bold', color: '#E8E4DC' }}>合计</Text>
+                    <Text style={{ width: 130, fontSize: 26, fontWeight: 'bold', color: '#C05A2A', textAlign: 'right' }}>58.0</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 400, flexDirection: 'column', justifyContent: 'center', gap: 18 }}>
+                <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#C05A2A', lineHeight: 1 }}>0</Text>
+                <Text style={{ fontSize: 20, color: '#E8E4DC', lineHeight: 1.7 }}>
+                    个塑料模型
+                </Text>
+                <Text style={{ fontSize: 16, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.85 }}>
+                    丧尸用卡牌占位，一个卡 + 一个标记代替一个模型。这一步把 BOM 从 120 元档直接压到 60 元档，是整套成本模型成立的前提。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>08 / 14</Text>
+</Slide>

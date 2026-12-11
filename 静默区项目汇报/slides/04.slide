@@ -1,0 +1,36 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 30 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 84 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>原创能上架，挤不进头部</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>竞争格局</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', flex: 1, alignItems: 'center', gap: 56 }}>
+            <Box style={{ width: 400, flexDirection: 'column', gap: 4 }}>
+                <Text style={{ fontSize: 150, fontWeight: 'bold', color: '#C05A2A', lineHeight: 1 }}>29%</Text>
+                <Text style={{ fontSize: 18, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.6 }}>
+                    支持人数 TOP100 里<br />中国原创的占比
+                </Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 22 }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#E8E4DC', width: 140 }}>45%</Text>
+                    <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.7, lineHeight: 1.7 }}>
+                        预售成功的项目里，中国原创已占到近一半
+                    </Text>
+                </Box>
+                <Box style={{ height: 1, background: '#E8E4DC', opacity: 0.12 }} />
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+                    <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#C05A2A', width: 140 }}>29%</Text>
+                    <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.7, lineHeight: 1.7 }}>
+                        但到了真正卖得动的头部，原创不到三成
+                    </Text>
+                </Box>
+                <Box style={{ height: 1, background: '#E8E4DC', opacity: 0.12 }} />
+                <Text style={{ fontSize: 18, color: '#E8E4DC', opacity: 0.85, lineHeight: 1.85 }}>
+                    差距不在"能不能做出来"，而在三件事：题材的公众认知度、美术的完成度、规则的成熟度。这三件，恰好是首作可以靠选择绕开的。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>04 / 14</Text>
+</Slide>

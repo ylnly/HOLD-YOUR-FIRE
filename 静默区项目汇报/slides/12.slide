@@ -1,0 +1,59 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 30 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 84 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>十二个月，六个闸门</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>里程碑倒推</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-start', flex: 1, gap: 0, paddingTop: 10 }}>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14, paddingRight: 12 }}>
+                <Box style={{ height: 3, background: '#C05A2A', borderRadius: 2 }} />
+                <Text style={{ fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>第 1 月</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#E8E4DC' }}>M0</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.7 }}>概念锁定<br />一页纸规则定稿</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14, paddingRight: 12 }}>
+                <Box style={{ height: 3, background: '#E8E4DC', opacity: 0.25, borderRadius: 2 }} />
+                <Text style={{ fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>第 2—3 月</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#E8E4DC' }}>M1</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.7 }}>纸片原型<br />内部测试 20 场</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14, paddingRight: 12 }}>
+                <Box style={{ height: 3, background: '#C05A2A', borderRadius: 2 }} />
+                <Text style={{ fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>第 4—5 月</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#E8E4DC' }}>M2</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.7 }}>外部验证<br />熔断闸门在此</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14, paddingRight: 12 }}>
+                <Box style={{ height: 3, background: '#E8E4DC', opacity: 0.25, borderRadius: 2 }} />
+                <Text style={{ fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>第 6—7 月</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#E8E4DC' }}>M3</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.7 }}>美术定稿<br />插画完成 60%</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14, paddingRight: 12 }}>
+                <Box style={{ height: 3, background: '#E8E4DC', opacity: 0.25, borderRadius: 2 }} />
+                <Text style={{ fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>第 8—9 月</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#E8E4DC' }}>M4</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.7 }}>正式打样<br />规则书定稿</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14, paddingRight: 12 }}>
+                <Box style={{ height: 3, background: '#C05A2A', borderRadius: 2 }} />
+                <Text style={{ fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>第 10—11 月</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#E8E4DC' }}>M5</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.7 }}>众筹预热<br />意向登记 500+</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+                <Box style={{ height: 3, background: '#E8E4DC', opacity: 0.25, borderRadius: 2 }} />
+                <Text style={{ fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>第 12 月</Text>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#E8E4DC' }}>M6</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.6, lineHeight: 1.7 }}>上线量产<br />达标 ≥ 8 万元</Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16, background: '#182028', borderRadius: 6, padding: 20 }}>
+            <Text style={{ fontSize: 15, color: '#C05A2A', fontWeight: 'bold' }}>熔断点</Text>
+            <Text style={{ fontSize: 16, color: '#E8E4DC', opacity: 0.7, lineHeight: 1.7 }}>
+                M2 结束时若"陌生玩家 15 分钟开不了局"或"胜率高于 60%"，项目退回 M1 重做，不许带病进入美术阶段。
+            </Text>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>12 / 14</Text>
+</Slide>

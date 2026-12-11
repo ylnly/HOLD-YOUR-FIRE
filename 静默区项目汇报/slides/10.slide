@@ -1,0 +1,50 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 26 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 84 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>没钱也能开始</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>三阶段资金模型</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, flex: 1, alignItems: 'flex-end' }}>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 26, height: 300, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column', gap: 6 }}>
+                    <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>阶段一 · 第 1—5 月</Text>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#E8E4DC' }}>纸片验证</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                    <Text style={{ fontSize: 54, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>3000</Text>
+                    <Text style={{ fontSize: 18, color: '#E8E4DC', opacity: 0.55, marginBottom: 8 }}>元以内</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55, lineHeight: 1.7 }}>
+                    打印卡纸、硬币代币、现成骰子。钱越少，失败越便宜。
+                </Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 26, height: 370, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column', gap: 6 }}>
+                    <Text style={{ fontSize: 14, color: '#C05A2A' }}>阶段二 · 第 6—10 月</Text>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#E8E4DC' }}>打样与众筹页</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                    <Text style={{ fontSize: 54, fontWeight: 'bold', color: '#C05A2A', lineHeight: 1 }}>2—3</Text>
+                    <Text style={{ fontSize: 18, color: '#E8E4DC', opacity: 0.55, marginBottom: 8 }}>万元</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55, lineHeight: 1.7 }}>
+                    24 张关键插画、白盒打样 3 套、宣传视频。每一分钱都换成页面上的说服力。
+                </Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 26, height: 440, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column', gap: 6 }}>
+                    <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>阶段三 · 第 11—12 月</Text>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#E8E4DC' }}>量产与交付</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                    <Text style={{ fontSize: 54, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>15—20</Text>
+                    <Text style={{ fontSize: 18, color: '#E8E4DC', opacity: 0.55, marginBottom: 8 }}>万元</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55, lineHeight: 1.7 }}>
+                    由众筹募集款支付——先收钱，再生产。这把启动门槛从二十万压到两三万。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>10 / 14</Text>
+</Slide>

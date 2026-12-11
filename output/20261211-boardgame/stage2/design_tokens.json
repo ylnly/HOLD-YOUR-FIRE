@@ -1,0 +1,21 @@
+{
+  "meta": { "genre": "business-report", "template": "business-report", "theme": "business-modern", "reason": "项目企划书按「方案/商务报告」类目匹配 business-report 模板" },
+  "typography": {
+    "fontSize": { "h1": "26pt", "h2": "16pt", "h3": "13pt", "h4": "12pt", "body": "11pt", "small": "9pt" },
+    "fontFamily": { "heading": "黑体, SimHei, sans-serif", "body": "宋体, SimSun, serif", "mono": "Consolas, monospace" },
+    "lineHeight": { "body": "1.7", "heading": "1.35" },
+    "fontWeight": { "bold": "700", "normal": "400" }
+  },
+  "color": {
+    "primary": "#1D3557",
+    "text": "#1A1A1A",
+    "muted": "#5F6B76",
+    "border": "#D8DEE4",
+    "bg": "#FFFFFF",
+    "highlight": "#F3F5F7",
+    "danger": "#B23A3A",
+    "success": "#2E7D32"
+  },
+  "spacing": { "paragraph": "0.7em", "section": "1.6em", "block": "0.9em" },
+  "layout": { "margin": "2.5cm", "contentWidth": "15.6cm", "pageSize": "A4" }
+}

@@ -1,0 +1,44 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 26 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 84 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>卖 168，赚 86</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>单套价值链</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', flex: 1, alignItems: 'center', gap: 18 }}>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.45 }}>众筹价</Text>
+                <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>168</Text>
+            </Box>
+            <Text style={{ fontSize: 28, color: '#E8E4DC', opacity: 0.3 }}>−</Text>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.45 }}>平台 + 支付</Text>
+                <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#E8E4DC', opacity: 0.75, lineHeight: 1 }}>9.4</Text>
+            </Box>
+            <Text style={{ fontSize: 28, color: '#E8E4DC', opacity: 0.3 }}>−</Text>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.45 }}>国内物流</Text>
+                <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#E8E4DC', opacity: 0.75, lineHeight: 1 }}>14</Text>
+            </Box>
+            <Text style={{ fontSize: 28, color: '#E8E4DC', opacity: 0.3 }}>−</Text>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.45 }}>BOM</Text>
+                <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#E8E4DC', opacity: 0.75, lineHeight: 1 }}>58</Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24, paddingTop: 24, borderTop: '1px solid rgba(232,228,220,0.12)' }}>
+            <Box style={{ flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 15, color: '#C05A2A' }}>单套毛利</Text>
+                <Text style={{ fontSize: 76, fontWeight: 'bold', color: '#C05A2A', lineHeight: 1 }}>86.6</Text>
+            </Box>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 18, color: '#E8E4DC', opacity: 0.8, lineHeight: 1.7 }}>
+                    固定投入约 6.7 万元，回本线 780 套。
+                </Text>
+                <Text style={{ fontSize: 16, color: '#E8E4DC', opacity: 0.55, lineHeight: 1.85 }}>
+                    零售价 218 元要给渠道留 40%—45%，毛利反而更低——所以首作只做众筹直销，零售仅铺展会与桌游店。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>09 / 14</Text>
+</Slide>

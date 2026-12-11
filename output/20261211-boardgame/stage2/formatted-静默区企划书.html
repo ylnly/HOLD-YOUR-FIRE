@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="docx-page-size" content="A4">
+<title>《静默区》桌游项目企划书</title>
+<style>
+@page { @bottom-center { content: counter(page); } }
+@page cover { @bottom-center { content: none; } }
+section[role="cover"] { page: cover; }
+
+:root {
+  --typography-fontSize-h1: 26pt;
+  --typography-fontSize-h2: 16pt;
+  --typography-fontSize-h3: 13pt;
+  --typography-fontSize-h4: 12pt;
+  --typography-fontSize-body: 11pt;
+  --typography-fontSize-small: 9pt;
+  --typography-fontFamily-heading: "黑体", SimHei, sans-serif;
+  --typography-fontFamily-body: "宋体", SimSun, serif;
+  --typography-lineHeight-body: 1.7;
+  --typography-lineHeight-heading: 1.35;
+  --typography-fontWeight-bold: 700;
+  --typography-fontWeight-normal: 400;
+  --color-primary: #1D3557;
+  --color-text: #1A1A1A;
+  --color-muted: #5F6B76;
+  --color-border: #D8DEE4;
+  --color-bg: #FFFFFF;
+  --color-highlight: #F3F5F7;
+  --color-danger: #B23A3A;
+  --color-success: #2E7D32;
+
+  --fs-h1: var(--typography-fontSize-h1);
+  --fs-h2: var(--typography-fontSize-h2);
+  --fs-h3: var(--typography-fontSize-h3);
+  --fs-h4: var(--typography-fontSize-h4);
+  --fs-body: var(--typography-fontSize-body);
+  --fs-small: var(--typography-fontSize-small);
+  --ff-heading: var(--typography-fontFamily-heading);
+  --ff-body: var(--typography-fontFamily-body);
+  --lh-body: var(--typography-lineHeight-body);
+  --lh-heading: var(--typography-lineHeight-heading);
+  --fw-bold: var(--typography-fontWeight-bold);
+  --fw-normal: var(--typography-fontWeight-normal);
+  --color-emphasis: var(--color-danger);
+
+  --spacing-paragraph: 0.7em;
+  --spacing-section: 1.6em;
+  --spacing-block: 0.9em;
+  --spacing-xs: 0.3em;
+  --spacing-sm: 0.45em;
+  --spacing-md: 0.6em;
+  --spacing-lg: 0.8em;
+  --spacing-indent: 1.6em;
+  --spacing-cell-y: 0.45em;
+  --spacing-cell-x: 0.6em;
+  --margin-page: 2.5cm;
+  --page-content-width: 15.6cm;
+
+  --color-summary-bg: var(--color-highlight);
+  --color-summary-border: var(--color-primary);
+  --radius-card: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+p { margin-bottom: var(--spacing-paragraph); text-align: justify; }
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  margin-top: var(--spacing-section);
+  margin-bottom: var(--spacing-paragraph);
+}
+h3 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-paragraph);
+}
+ul, ol { margin-bottom: var(--spacing-paragraph); padding-left: var(--spacing-indent); }
+li { margin-bottom: var(--spacing-xs); text-align: justify; }
+
+section[role="cover"] { padding-top: var(--margin-page); padding-bottom: var(--margin-page); }
+.cover-eyebrow { font-family: var(--ff-heading); font-size: var(--fs-small); color: var(--color-primary); font-weight: var(--fw-bold); letter-spacing: 0.16em; text-align: center; margin-bottom: var(--spacing-section); }
+.cover-title { font-family: var(--ff-heading); font-size: var(--fs-h1); line-height: var(--lh-heading); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; margin-bottom: var(--spacing-block); }
+.cover-subtitle { font-size: var(--fs-h4); color: var(--color-muted); text-align: center; margin-bottom: var(--spacing-section); }
+.cover-meta { font-size: var(--fs-small); color: var(--color-muted); text-align: center; line-height: 2; }
+.cover-meta p { text-align: center; margin-bottom: var(--spacing-xs); }
+.cover-abstract { font-size: var(--fs-body); color: var(--color-text); text-align: center; margin-top: var(--spacing-section); margin-left: var(--margin-page); margin-right: var(--margin-page); }
+
+.doc-toc { margin-bottom: var(--spacing-section); }
+.toc-title { font-family: var(--ff-heading); font-size: var(--fs-h3); font-weight: var(--fw-bold); color: var(--color-primary); margin-bottom: var(--spacing-block); }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; list-style-type: none; padding-left: 0; }
+.toc-list li { margin-bottom: var(--spacing-xs); text-indent: 0; font-size: var(--fs-body); }
+.toc-list a { color: var(--color-text); text-decoration: none; }
+
+.executive-summary {
+  background: var(--color-summary-bg);
+  border-left: 4px solid var(--color-summary-border);
+  padding: var(--spacing-block) var(--spacing-block);
+  margin-bottom: var(--spacing-section);
+}
+.summary-box p { margin-bottom: var(--spacing-paragraph); }
+.summary-label { font-family: var(--ff-heading); font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--color-primary); letter-spacing: 0.1em; margin-bottom: var(--spacing-md); }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: var(--spacing-block); font-size: var(--fs-small); }
+caption { font-family: var(--ff-heading); font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--color-text); text-align: left; padding-bottom: var(--spacing-sm); }
+th, td { border: 1px solid var(--color-border); padding: var(--spacing-cell-y) var(--spacing-cell-x); text-align: left; vertical-align: top; line-height: 1.5; }
+th { background: var(--color-highlight); font-family: var(--ff-heading); font-weight: var(--fw-bold); color: var(--color-primary); }
+
+.data-emphasis { color: var(--color-emphasis); font-weight: var(--fw-bold); }
+.note { border-left: 3px solid var(--color-primary); background: var(--color-highlight); padding: var(--spacing-md) var(--spacing-lg); margin-bottom: var(--spacing-block); font-size: var(--fs-small); }
+.warn { border-left: 3px solid var(--color-danger); background: var(--color-highlight); padding: var(--spacing-md) var(--spacing-lg); margin-bottom: var(--spacing-block); font-size: var(--fs-small); }
+.quote-line { font-family: var(--ff-heading); font-size: var(--fs-h4); color: var(--color-primary); font-weight: var(--fw-bold); text-align: center; margin-top: var(--spacing-block); margin-bottom: var(--spacing-block); }
+.appendix p { font-size: var(--fs-small); }
+.appendix h2 { font-size: var(--fs-h3); }
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="cover-eyebrow">项目企划书 · PROJECT PROPOSAL</p>
+  <h1 class="cover-title">《静默区》</h1>
+  <p class="cover-subtitle">一款 1—4 人合作生存桌游 · 学生团队首作 · 众筹自主出版</p>
+  <div class="cover-meta">
+    <p>文档性质：内部立项审批稿 / 团队执行对齐稿</p>
+    <p>版本 v1.0 ｜ 2026 年 12 月</p>
+    <p>编制：项目发起人</p>
+  </div>
+  <p class="cover-abstract">四个人，一座断电的城，二十四发子弹。<br>每一次开枪，都会把整条街的丧尸叫过来。</p>
+</section>
+
+<section role="body" data-page-restart="1">
+
+<div class="doc-toc">
+  <p class="toc-title">目录</p>
+  <ol class="toc-list">
+    <li><a href="#section-1">一、项目摘要</a></li>
+    <li><a href="#section-2">二、市场与机会</a></li>
+    <li><a href="#section-3">三、产品定义</a></li>
+    <li><a href="#section-4">四、玩法设计</a></li>
+    <li><a href="#section-5">五、组件与成本结构</a></li>
+    <li><a href="#section-6">六、零资金启动路径</a></li>
+    <li><a href="#section-7">七、团队与分工</a></li>
+    <li><a href="#section-8">八、里程碑：12 个月倒推</a></li>
+    <li><a href="#section-9">九、众筹与营销</a></li>
+    <li><a href="#section-10">十、财务测算</a></li>
+    <li><a href="#section-11">十一、风险与应对</a></li>
+    <li><a href="#section-12">十二、下一步 30 天</a></li>
+    <li><a href="#section-13">附录：数据来源</a></li>
+  </ol>
+</div>
+
+<div class="executive-summary">
+  <p class="summary-label">一句话结论</p>
+  <p>这是一个用 <span class="data-emphasis">3000 元</span>就能开始、用 <span class="data-emphasis">8 万元</span>就能验证、用 <span class="data-emphasis">25 万元</span>就能做完的项目。风险不在做不出来，而在做出来卖不动——所以本企划书把一半篇幅放在成本结构、验证节奏和众筹打法上。</p>
+</div>
+
+<h2 id="section-1">一、项目摘要</h2>
+
+<p>《静默区》（Silent Zone）是一款 1—4 人合作生存桌游。四名幸存者被困在一座已断电的城市街区，需要在有限的回合内搜集物资、穿过尸群、抵达撤离点。游戏的独特性不在"打丧尸"，而在<strong>声音</strong>：每一次开枪、破门、奔跑都会在威胁轨上累积噪音，噪音满了就会把整片街区的丧尸引过来。而全场的子弹总量是固定的。</p>
+
+<p>于是每个回合的核心决策都变成同一句话：<strong>这一枪，值得吗？</strong></p>
+
+<p>我们选择这个题材和这套机制，不是因为它最酷，而是因为它在"玩家体验"和"生产成本"之间找到了一个学生团队能承受的平衡点：用丧尸卡组代替模型，用威胁轨代替剧本册，把一款氛围型合作游戏的 BOM 压进 60 元以内，同时保住"弹药稀缺、被咬感染、开枪招怪"这三根压迫感的支柱。</p>
+
+<table>
+  <caption>表 1　项目关键指标一览</caption>
+  <thead>
+    <tr><th>关键指标</th><th>数值</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>产品形态</td><td>标准盒装，卡牌 + 双面版图 + 纸板标记，无模型</td></tr>
+    <tr><td>建议零售价</td><td>218 元；众筹价 168 元，早鸟 138 元</td></tr>
+    <tr><td>目标首印</td><td>1500 套（工厂起订 1000 套）</td></tr>
+    <tr><td>单套 BOM 成本</td><td>约 58 元（1500 套档）</td></tr>
+    <tr><td>单套毛利</td><td>约 86 元（众筹价口径）</td></tr>
+    <tr><td>项目回本线</td><td>约 780 套</td></tr>
+    <tr><td>众筹目标金额</td><td>8 万元（保底小批量），冲刺 25 万元</td></tr>
+    <tr><td>启动资金需求</td><td>阶段一 3000 元以内；阶段二 2—3 万元</td></tr>
+    <tr><td>研发周期</td><td>12 个月，分 6 个里程碑</td></tr>
+    <tr><td>最小团队</td><td>5 人 + 15 人义务测试组</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-2">二、市场与机会</h2>
+
+<p>本章回答三个问题：这个盘子有多大、竞争有多挤、我们要抢谁的客户。</p>
+
+<h3>（一）大盘：小，但在变厚</h3>
+
+<p>据伽马数据测算，2025 年中国桌游市场规模达到 <span class="data-emphasis">78.25 亿元</span>，其中电子桌游约占 55%，<strong>实体桌游实际盘子约 35 亿元</strong>。这个数字放在中国游戏市场里只占 2%，意味着两件事：不要指望做大爆款，但也不要担心赛道消失。</p>
+
+<p>真正值得看的是结构，不是总量：</p>
+
+<ul>
+  <li>2021—2025 年，头部平台桌游预售金额从 0.52 亿元增长到 <span class="data-emphasis">0.92 亿元</span>，涨幅 76.92%；</li>
+  <li>同期支持人数从 11.34 万人增长到 <span class="data-emphasis">23.87 万人</span>，翻了一倍以上；</li>
+  <li>2025 年新物集、摩点两大平台超过 500 款桌游项目完成预售；</li>
+  <li>伽马数据预计 2026 年预售金额将升至约 1.1 亿元。</li>
+</ul>
+
+<p>大盘增速平缓，预售渠道增速接近翻倍。这说明<strong>核心玩家群体在扩大，而且他们的购买行为正在向众筹渠道集中</strong>——这对自主出版的小团队是结构性利好：我们不需要进商超、不需要铺渠道，只需要在一千个玩家面前讲清楚一件事。</p>
+
+<h3>（二）竞争格局：原创能上架，但爆款仍是海外</h3>
+
+<p>一组必须正视的数据：</p>
+
+<ul>
+  <li>预售成功的项目中，中国原创桌游占比约 45%；</li>
+  <li>但在支持人数 TOP100 的项目里，原创占比不到三成（约 29%）。</li>
+</ul>
+
+<p>也就是说，原创作品进得了场，却挤不进头部。差距不在"能不能做出来"，而在三件事：<strong>题材的公众认知度、美术的完成度、规则的成熟度</strong>。海外成熟作品往往在这三点上都有十年以上的积累。</p>
+
+<p>我们的判断是：作为首作，不要在规则复杂度上跟海外大作硬碰，而要在题材氛围和美术表现上做到"看起来不像学生作品"。</p>
+
+<h3>（三）用户画像：谁在买</h3>
+
+<ul>
+  <li>25—34 岁用户占比 55.9%，比非桌游用户高 16.8 个百分点；</li>
+  <li>67.3% 的用户玩龄超过 3 年，其中 3—5 年占 47.9%；</li>
+  <li>62% 的用户在线下渠道购买过桌游，桌游店和牌店是重要转化场景；</li>
+  <li>年均支出超过 1500 元；</li>
+  <li>接触渠道以"熟人带玩"和"社交平台推荐"为主。</li>
+</ul>
+
+<p>对我们的直接含义有三条：</p>
+
+<ol>
+  <li><strong>买家是有经验的玩家，不是小白。</strong>他们分得清"规则有想法"和"规则没打磨"，教学友好度可以溢价，但平衡性不能糊弄。</li>
+  <li><strong>熟人带玩是主要传播路径。</strong>所以游戏必须"一个人会了就能带三个人玩"，规则书和首局引导的价值高于任何广告。</li>
+  <li><strong>桌游店是必须拿下的场景。</strong>试玩会、店员教学、店内陈列，比线上投放更划算。</li>
+</ol>
+
+<h3>（四）对标案例：题材与美术决定上限</h3>
+
+<p>以下为 2025 年摩点公开项目数据，用于校准预期：</p>
+
+<table>
+  <caption>表 2　2025 年摩点桌游类可比项目</caption>
+  <thead>
+    <tr><th>项目</th><th>题材 / 类型</th><th>众筹金额</th><th>支持人数</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>《三角机构》</td><td>规则书 / 都市怪谈</td><td>210.96 万元</td><td>3726</td></tr>
+    <tr><td>《纸嫁衣·良缘》</td><td>中式民俗解谜盒</td><td>41.88 万元</td><td>2295</td></tr>
+    <tr><td>《空寂之钟》</td><td>克苏鲁 / 全球同步</td><td>32.11 万元</td><td>1918</td></tr>
+    <tr><td>《大帅》</td><td>民国军阀 / 十周年纪念</td><td>31.11 万元</td><td>1116</td></tr>
+    <tr><td>《破产边缘动画社》</td><td>题材向经营</td><td>30.19 万元</td><td>1175</td></tr>
+    <tr><td>《伪人测试》</td><td>原创派对</td><td>10.26 万元</td><td>1086</td></tr>
+    <tr><td>《绝无生还》</td><td>二次元美式对抗</td><td>3.74 万元</td><td>327</td></tr>
+  </tbody>
+</table>
+
+<p>两条结论：</p>
+
+<ul>
+  <li>同为美式对抗，《绝无生还》3.7 万，《空寂之钟》32 万，差近 <span class="data-emphasis">9 倍</span>。差别在题材认知度（克苏鲁有现成社群）与美术完成度（是否达到"能当壁纸"的水准），不在机制复杂度。</li>
+  <li>恐怖、悬疑、民俗类题材在这条渠道上的转化明显好于纯竞技类，因为前者卖的是"体验和气氛"，后者卖的是"平衡和深度"，而后者恰恰是新人团队最缺的。</li>
+</ul>
+
+<h3>（五）我们的切入点</h3>
+
+<p>结合"丧尸 + 写实 + 合作生存"的题材选择，我们锁定三个切口：</p>
+
+<ol>
+  <li><strong>题材自带共识。</strong>丧尸是少数不需要解释的题材，国内玩家对它的视觉语言与叙事套路有完整预期，教学成本低、传播成本低。</li>
+  <li><strong>市场空档在"轻量化写实生存"。</strong>头部的丧尸桌游几乎都是模型重盒（大体量、高价位、高门槛），300 元以下、能在一晚上打完、又保留写实压迫感的产品很少。</li>
+  <li><strong>学生团队的真实优势是美术与叙事，不是工程化。</strong>所以产品设计要往"美术驱动、内容节制"的方向走，而不是往"系统庞杂"的方向走。</li>
+</ol>
+
+<h2 id="section-3">三、产品定义</h2>
+
+<p>产品定义只锁定一件事：这是一个什么档次、什么时长、卖给谁的游戏。</p>
+
+<h3>（一）一句话产品</h3>
+
+<p>四名幸存者在一片断电的街区里搜寻物资、穿越尸群、抵达撤离点；子弹有限，声音致命，被咬之后你还有两个回合可以决定要不要告诉队友。</p>
+
+<h3>（二）基本参数</h3>
+
+<table>
+  <caption>表 3　产品基本参数</caption>
+  <thead>
+    <tr><th>项目</th><th>设定</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>游戏人数</td><td>1—4 人（单人模式为双角色控制）</td></tr>
+    <tr><td>单局时长</td><td>60—90 分钟</td></tr>
+    <tr><td>建议年龄</td><td>14 岁以上</td></tr>
+    <tr><td>复杂度</td><td>中策偏轻（规则讲解 15 分钟以内）</td></tr>
+    <tr><td>游戏类型</td><td>合作生存 / 卡牌驱动 / 轻版图</td></tr>
+    <tr><td>核心情绪</td><td>紧绷、算计、彼此怀疑又不得不合作</td></tr>
+    <tr><td>单局胜率目标</td><td>35%—45%（首次游玩 25% 左右）</td></tr>
+    <tr><td>重玩驱动</td><td>丧尸卡组洗牌随机性 + 4 角色组合 + 3 张场景地图</td></tr>
+  </tbody>
+</table>
+
+<h3>（三）与同类产品的差异</h3>
+
+<table>
+  <caption>表 4　与头部丧尸桌游的定位差异</caption>
+  <thead>
+    <tr><th>维度</th><th>头部丧尸桌游</th><th>《静默区》</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>组件</td><td>大量模型、立牌、剧本册</td><td>卡牌 + 纸板标记，无模型</td></tr>
+    <tr><td>价格带</td><td>400—800 元</td><td>168—218 元</td></tr>
+    <tr><td>单局时长</td><td>120—180 分钟</td><td>60—90 分钟</td></tr>
+    <tr><td>机制重心</td><td>战斗爽感与成长</td><td>资源稀缺下的取舍与信任</td></tr>
+    <tr><td>内容量</td><td>十余个剧本、上百张地图</td><td>3 张地图 + 36 张丧尸卡，靠组合变化</td></tr>
+    <tr><td>上手门槛</td><td>需要老手带</td><td>一张"回合流程卡"即可开局</td></tr>
+  </tbody>
+</table>
+
+<p class="quote-line">别人卖"打得很爽"，我们卖"不敢开枪"。</p>
+
+<h3>（四）世界观与美术方向</h3>
+
+<ul>
+  <li><strong>背景：</strong>城市在 72 小时内失序。玩家扮演的不是特种兵，而是普通人——退役警员、急诊护士、消防员、市政维修工。这个设定既解释了角色能力的差异，也让"弹药稀缺"变得合理。</li>
+  <li><strong>美术风格：</strong>写实厚涂，低饱和冷色调（灰蓝、铁锈橙、荧光绿作为唯一的"感染"色）。参考方向是灾难题材电影的分镜感，而不是卡通化的丧尸插画。</li>
+  <li><strong>视觉锚点：</strong>所有卡牌的边框统一为"警戒线"样式，形成一眼可辨的产品识别。</li>
+  <li><strong>内容分级自律：</strong>血腥表现克制在"暗示"层级，不做断肢特写，以保证 14+ 与线下门店的陈列合规。</li>
+</ul>
+
+<h2 id="section-4">四、玩法设计</h2>
+
+<p>玩法部分只讲机制，不讲故事。所有机制都为同一个核心决策服务。</p>
+
+<h3>（一）核心循环</h3>
+
+<p>一局游戏由若干"街区回合"组成，每回合固定五个阶段：</p>
+
+<ol>
+  <li><strong>行动阶段：</strong>每名玩家 3 点行动力，可执行移动、搜索、战斗、治疗、加固门窗、使用道具。</li>
+  <li><strong>噪音结算：</strong>本回合所有行动产生的噪音累加到威胁轨，跨过阈值即触发一次"尸潮"。</li>
+  <li><strong>尸潮阶段：</strong>翻开丧尸卡，按卡面规则向噪音源聚集、攻击或封锁出口。</li>
+  <li><strong>遭遇阶段：</strong>当前区域抽一张遭遇卡，可能是物资、也可能是新的威胁。</li>
+  <li><strong>撤离倒计时：</strong>回合指示物前移一格；归零前未抵达撤离点，则全员失败。</li>
+</ol>
+
+<p>玩家在每个阶段做的，本质上都是同一类决策：<strong>用资源换安全，还是用风险换资源。</strong></p>
+
+<h3>（二）五大核心机制</h3>
+
+<p><strong>机制一：噪音即生命值。</strong>噪音不是抽象的数值，而是"招怪进度条"。开枪 +3、破门 +2、奔跑 +1、近战 +1、撬锁 0。威胁轨分三段，每跨一段就翻一次尸潮卡。这条机制把"战斗"从最优解变成了成本最高的选项。</p>
+
+<p><strong>机制二：公共弹药池。</strong>全场子弹放在版图中央的公共池里，总量固定（4 人局 24 发）。谁拿、拿几发，是全队每一局都要吵一次的事。这条机制制造的是<strong>队内资源政治</strong>，而不是对丧尸的火力压制。</p>
+
+<p><strong>机制三：感染潜伏。</strong>被咬不是立即出局，而是抽一张感染卡：卡背朝上放在角色板，2 回合后翻开。翻开时可能是"虚惊一场"，也可能是"已变异"。在翻开之前，玩家可以选择隐瞒——因为暴露的队友会被其他人要求"别靠近我"。</p>
+
+<p>这是全游戏情绪浓度最高的地方：<strong>它把合作游戏里最难演的东西——信任——变成了一个具体的卡牌动作。</strong></p>
+
+<p><strong>机制四：负重背包。</strong>每人 6 格背包，物资、弹药、医疗共用。捡到的东西必须当场决定带不带。这让"搜刮"从无脑收益变成了取舍：多带一罐燃料，就少带一个弹匣。</p>
+
+<p><strong>机制五：角色能力差异化。</strong>四名角色各有一个常驻被动和一个一次性技能：</p>
+
+<table>
+  <caption>表 5　四名幸存者的能力设定</caption>
+  <thead>
+    <tr><th>角色</th><th>被动</th><th>一次性技能</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>退役警员</td><td>开枪噪音降为 +2</td><td>清空弹匣：一次战斗连开 3 枪</td></tr>
+    <tr><td>急诊护士</td><td>治疗时额外恢复 1 点</td><td>强心针：让一名玩家立即行动</td></tr>
+    <tr><td>消防员</td><td>破门不产生噪音</td><td>破拆：直接打通一堵墙</td></tr>
+    <tr><td>市政维修工</td><td>移动不产生噪音</td><td>断电：本回合尸潮不触发</td></tr>
+  </tbody>
+</table>
+
+<p>角色组合直接改变难度曲线，这是重玩性的主要来源，也是后续扩展最自然的切口。</p>
+
+<h3>（三）难度曲线与平衡目标</h3>
+
+<ul>
+  <li>首局胜率目标 25%（让玩家"差一点就赢了"）；</li>
+  <li>熟练局胜率目标 35%—45%；</li>
+  <li>单人模式胜率下调至 30%，通过减少一名角色的方式实现，不额外增加规则。</li>
+</ul>
+
+<p>平衡手段只有三个：丧尸卡组构成、威胁轨阈值、公共弹药数量。<strong>不做隐藏的"命运修正"，不做主持人（DM）角色</strong>，保证规则透明可预期。</p>
+
+<h3>（四）教学与上手</h3>
+
+<ul>
+  <li>附一张 A5 双面"回合流程卡"，正面是五阶段流程，反面是噪音速查表；</li>
+  <li>规则书控制在 24 页以内，前 6 页为"第一局照着做"的走流程指引；</li>
+  <li>所有卡牌文案遵循"动词开头、一行讲完"，避免长段落。</li>
+</ul>
+
+<h2 id="section-5">五、组件与成本结构</h2>
+
+<p>成本结构是本项目能否成立的地基，这一章的数字比其他章节更需要被逐条核对。</p>
+
+<h3>（一）组件清单</h3>
+
+<table>
+  <caption>表 6　组件规格与数量</caption>
+  <thead>
+    <tr><th>组件</th><th>规格</th><th>数量</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>双面游戏版图</td><td>480 × 480 mm，对折，350g 铜版纸</td><td>1</td></tr>
+    <tr><td>幸存者角色板</td><td>190 × 120 mm，2mm 灰板</td><td>4</td></tr>
+    <tr><td>卡牌（物资 / 遭遇 / 丧尸 / 感染 / 装备）</td><td>63 × 88 mm，300g 双面，覆哑膜</td><td>147</td></tr>
+    <tr><td>纸板标记（噪音 / 弹药 / 伤口 / 门）</td><td>2mm 灰板，2 版</td><td>约 60 枚</td></tr>
+    <tr><td>威胁轨与撤离计分板</td><td>300 × 200 mm</td><td>1</td></tr>
+    <tr><td>骰子</td><td>定制 D6</td><td>6 颗</td></tr>
+    <tr><td>规则书</td><td>A5，24 页，骑马钉</td><td>1</td></tr>
+    <tr><td>内衬</td><td>纸浆托或瓦楞隔板</td><td>1</td></tr>
+    <tr><td>外盒</td><td>260 × 260 × 60 mm，灰板裱纸</td><td>1</td></tr>
+  </tbody>
+</table>
+
+<p>关键取舍：<strong>全套不含任何塑料模型与塑料立牌。</strong>丧尸以卡牌形式在版图上"占位"，替代模型的是一张卡 + 一个标记。这一步直接把 BOM 从 120 元档压到 60 元档，是本项目成本模型成立的前提。</p>
+
+<h3>（二）BOM 与定价</h3>
+
+<p>以 1500 套首印、国内印厂报价估算：</p>
+
+<table>
+  <caption>表 7　单套 BOM 成本构成</caption>
+  <thead>
+    <tr><th>成本项</th><th>单套金额（元）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>卡牌 147 张</td><td>16.5</td></tr>
+    <tr><td>版图 + 计分板</td><td>11.0</td></tr>
+    <tr><td>纸板标记</td><td>6.0</td></tr>
+    <tr><td>骰子 6 颗</td><td>4.0</td></tr>
+    <tr><td>规则书</td><td>3.0</td></tr>
+    <tr><td>内衬 + 外盒</td><td>12.0</td></tr>
+    <tr><td>装配与损耗摊销</td><td>5.5</td></tr>
+    <tr><td>BOM 小计</td><td>58.0</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <caption>表 8　销售侧成本与单套毛利（众筹价 168 元）</caption>
+  <thead>
+    <tr><th>成本项</th><th>单套金额（元）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>众筹价</td><td>168.0</td></tr>
+    <tr><td>平台服务费 5%</td><td>8.4</td></tr>
+    <tr><td>支付通道费 0.6%</td><td>1.0</td></tr>
+    <tr><td>国内物流</td><td>14.0</td></tr>
+    <tr><td>BOM</td><td>58.0</td></tr>
+    <tr><td>单套毛利</td><td>约 86.6</td></tr>
+  </tbody>
+</table>
+
+<p>零售价 218 元时，需给渠道留 40%—45% 折扣，单套毛利反而下降，因此<strong>首作以众筹直销为主，零售渠道仅做展会与桌游店小批量铺货</strong>。</p>
+
+<h3>（三）首印与产能</h3>
+
+<ul>
+  <li>工厂起订量 1000 套，我们按 1500 套下单，留出损耗与后续零售库存；</li>
+  <li>首印量超过 2000 套时，单套 BOM 可降至约 50 元，但压货风险同步上升；</li>
+  <li>生产周期按 45—60 天计，需在众筹结束后立即锁排期，避免错过发货承诺窗口。</li>
+</ul>
+
+<h2 id="section-6">六、零资金启动路径</h2>
+
+<p>这是本企划书最需要说清楚的一章。我们是学生团队，没有启动资金，但"没有资金"不等于"不能开始"——它只意味着<strong>必须把花钱的动作尽量往后推，把不需要花钱的验证尽量往前做</strong>。</p>
+
+<h3>（一）三阶段资金模型</h3>
+
+<table>
+  <caption>表 9　三阶段资金模型</caption>
+  <thead>
+    <tr><th>阶段</th><th>时间</th><th>资金需求</th><th>钱花在哪</th><th>资金来源</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>阶段一 验证</td><td>第 1—5 月</td><td>3000 元以内</td><td>打印、卡纸、骰子、交通</td><td>自筹 / 社团经费</td></tr>
+    <tr><td>阶段二 打样</td><td>第 6—10 月</td><td>2—3 万元</td><td>美术外包、白盒打样、页面与视频</td><td>校内创新创业基金、比赛奖金、预售定金</td></tr>
+    <tr><td>阶段三 量产</td><td>第 11—12 月</td><td>15—20 万元</td><td>首印、物流、售后备损</td><td>众筹募集款（先收钱再生产）</td></tr>
+  </tbody>
+</table>
+
+<p>核心逻辑：<strong>众筹本身就是预售</strong>。摩点、新物集的机制是"先募集、后生产"，因此量产资金由支持者预付，团队实际只需要承担"到打样为止"的支出。这把学生团队的启动门槛从二十万降到了两三万。</p>
+
+<h3>（二）阶段一：用 3000 元做出能玩的东西</h3>
+
+<ul>
+  <li>用普通 A4 纸打印卡牌，背面统一用灰底，套进 20 元的卡牌套；</li>
+  <li>版图手绘在两张 A3 卡纸上，用便利贴标注区域；</li>
+  <li>代币用硬币、豆子、乐高小人；</li>
+  <li>骰子买现成的，不定制。</li>
+</ul>
+
+<p>目标不是"好看"，是<strong>在 20 场测试里把核心循环跑通、把"开枪还是不开枪"这个决策打磨到有张力</strong>。这个阶段花钱越少，后面失败的成本越低。</p>
+
+<h3>（三）阶段二：把 3 万元花在能被看见的地方</h3>
+
+<p>这一阶段的每一分钱都必须转化为"众筹页面上的说服力"：</p>
+
+<table>
+  <caption>表 10　阶段二预算分配</caption>
+  <thead>
+    <tr><th>支出项</th><th>预算</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>卡牌插画（约 24 张关键卡）</td><td>1.2—1.8 万元</td><td>只画"会被截图传播"的那批，其余用图标 + 版式解决</td></tr>
+    <tr><td>版图与盒面设计</td><td>0.4—0.6 万元</td><td>决定第一眼印象</td></tr>
+    <tr><td>白盒打样（2 轮）</td><td>0.5—0.8 万元</td><td>只做 3—5 套，用于拍照与实测</td></tr>
+    <tr><td>众筹页与宣传视频</td><td>0.3—0.5 万元</td><td>视频可用手机 + 剪辑软件完成，外包只做剪辑</td></tr>
+    <tr><td>展会与试玩会</td><td>0.3 万元</td><td>摊位、物料、交通</td></tr>
+  </tbody>
+</table>
+
+<p><strong>省钱原则：</strong>插画按张结算、不做整套买断；视频自己拍、只外包剪辑；打样只做 3 套而不是 30 套。</p>
+
+<h3>（四）阶段三：用别人的钱做自己的货</h3>
+
+<ul>
+  <li>众筹募集款到账后，按 50% 定金 + 50% 尾款的节奏付给印厂；</li>
+  <li>预留 8% 作为售后与破损备损；</li>
+  <li>发货外包给第三方仓配，按件计费，不租仓。</li>
+</ul>
+
+<h3>（五）钱可能从哪来</h3>
+
+<p>按可行性排序：</p>
+
+<ol>
+  <li><strong>校内创新创业训练计划 / 大学生创业基金：</strong>通常 5000—3 万元，无需偿还，是最匹配学生团队的一笔钱；</li>
+  <li><strong>设计类、文创类比赛奖金：</strong>如各类工业设计、文创产品大赛，单项 3000—2 万元；</li>
+  <li><strong>校内社团经费与学院毕设支持：</strong>用于打印、场地、试玩会；</li>
+  <li><strong>预售定金 / 早鸟预约：</strong>在正式众筹前做小范围"意向登记"，验证需求真实存在；</li>
+  <li><strong>团队成员自筹：</strong>按人平摊，控制在每人 2000 元以内，并书面约定退出机制。</li>
+</ol>
+
+<div class="warn">
+  &nbsp;&nbsp;不建议的做法：借校园贷、刷信用卡垫货款、在没有任何测试数据前就下单生产。这三件事是学生团队翻车的主要原因。
+</div>
+
+<h2 id="section-7">七、团队与分工</h2>
+
+<p>这是"基础配置"，先按最小可行团队搭起来，再按里程碑补人。</p>
+
+<h3>（一）最小可行 5 人</h3>
+
+<table>
+  <caption>表 11　最小可行团队配置</caption>
+  <thead>
+    <tr><th>角色</th><th>核心职责</th><th>关键产出物</th><th>需要的能力</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>主设计师（1 人）</td><td>规则、数值、测试主持、版本迭代</td><td>规则书、卡表、平衡测试记录</td><td>逻辑严密、能听批评、会做表格</td></tr>
+    <tr><td>美术（1 人）</td><td>插画、角色设计、视觉风格</td><td>24 张关键插画、角色立绘、风格指南</td><td>写实厚涂、能统一风格</td></tr>
+    <tr><td>平面 / 排版（1 人）</td><td>卡面、版图、规则书、众筹页排版</td><td>全部印刷文件、众筹长图</td><td>熟悉印刷规范、懂信息层级</td></tr>
+    <tr><td>运营（1 人）</td><td>社群、预热、UP 主对接、客服</td><td>预热内容、寄样名单、客服话术</td><td>会写会聊、有桌游圈人脉</td></tr>
+    <tr><td>供应链 / 项目（1 人）</td><td>打样、印厂、物流、工期、预算</td><td>报价单、排期表、验货报告</td><td>细心、能催、懂基本印刷工艺</td></tr>
+  </tbody>
+</table>
+
+<p><strong>这 5 个角色不必是 5 个人。</strong>阶段一阶段二，平面可由美术兼任、供应链可由主设计师兼任，实际 2—3 人即可推进；到阶段三（打样之后）必须分工到人，否则一定崩。</p>
+
+<h3>（二）按里程碑的人员到位节奏</h3>
+
+<table>
+  <caption>表 12　人员到位节奏</caption>
+  <thead>
+    <tr><th>里程碑</th><th>需要到位的角色</th><th>人数</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>M0—M1（概念与原型）</td><td>主设计师 + 美术（概念稿即可）</td><td>2</td></tr>
+    <tr><td>M2（外部测试）</td><td>主设计师 + 美术 + 运营（试玩组织）</td><td>3</td></tr>
+    <tr><td>M3（美术定稿）</td><td>上列 + 平面排版</td><td>4</td></tr>
+    <tr><td>M4（打样）</td><td>上列 + 供应链</td><td>5</td></tr>
+    <tr><td>M5—M6（众筹与量产）</td><td>全员 + 客服兼职 1 人</td><td>6</td></tr>
+  </tbody>
+</table>
+
+<h3>（三）去哪找人</h3>
+
+<p>按成功率排序：</p>
+
+<ol>
+  <li><strong>本校设计学院 / 美术学院的学生：</strong>用"作品集署名 + 分成"替代稿费，对毕设也有加分；</li>
+  <li><strong>桌游店玩家群与本地桌游社群：</strong>最容易找到愿意做义务测试员和兼职运营的人；</li>
+  <li><strong>B 站、小红书桌游区的野生 UP 主：</strong>以"提前试玩 + 联名"换取内容，成本极低；</li>
+  <li><strong>校内创新创业社团：</strong>补项目管理与财务的人；</li>
+  <li><strong>实习平台：</strong>只在前四个渠道都失败时使用，学生团队付不起市场价。</li>
+</ol>
+
+<h3>（四）必须先约定清楚的三件事</h3>
+
+<p>这三件事不写清楚，团队一定在打样前后散伙：</p>
+
+<ol>
+  <li><strong>署名与版权归属：</strong>美术作品的使用范围（是否含后续扩展、是否可商用）、署名位置；</li>
+  <li><strong>收益分配：</strong>按贡献度约定分成比例，白纸黑字，哪怕只有 5 个人；</li>
+  <li><strong>退出机制：</strong>成员中途退出时，已完成工作的处理方式与后续权益。</li>
+</ol>
+
+<h2 id="section-8">八、里程碑：12 个月倒推</h2>
+
+<p>档期未定，因此按"研发节奏倒推"排。以下时间轴以 M0 启动日为第 1 月，学生团队按学期切分，寒暑假作为冲刺期。</p>
+
+<table>
+  <caption>表 13　12 个月研发里程碑</caption>
+  <thead>
+    <tr><th>阶段</th><th>时间</th><th>目标</th><th>验收标准（做完的标志）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>M0 概念锁定</td><td>第 1 月</td><td>锁定核心循环与组件上限</td><td>一页纸规则 + 组件清单定稿，不再加机制</td></tr>
+    <tr><td>M1 纸片原型</td><td>第 2—3 月</td><td>做出可玩的最小版本</td><td>打印版可完整打完一局，内部测试 20 场</td></tr>
+    <tr><td>M2 外部验证</td><td>第 4—5 月</td><td>验证教学与乐趣</td><td>陌生玩家 15 分钟内能开局；外部测试 30 场；胜率落在 25%—45%</td></tr>
+    <tr><td>M3 美术定稿</td><td>第 6—7 月</td><td>视觉定调，插画开工</td><td>风格指南 + 24 张关键插画完成 60%；白盒打样 1 轮</td></tr>
+    <tr><td>M4 正式打样</td><td>第 8—9 月</td><td>印刷文件与实物对齐</td><td>2 轮打样，规则书定稿，盲测 10 场无规则歧义</td></tr>
+    <tr><td>M5 众筹预热</td><td>第 10—11 月</td><td>把"想买"的人攒起来</td><td>页面完成，宣传视频完成，预热 4 周，寄样 30 份，意向登记 500+</td></tr>
+    <tr><td>M6 上线与量产</td><td>第 12 月</td><td>募集、排产、交付</td><td>众筹 30—45 天，达标 ≥ 8 万元；印厂排期锁定；发货计划公布</td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  &nbsp;&nbsp;关键闸门：M2 结束时如果"陌生玩家 15 分钟内无法开局"，或"测试胜率高于 60%"，项目必须回到 M1 重做，不允许带着问题进入美术阶段。这是整个计划里唯一一个硬性熔断点。
+</div>
+
+<h2 id="section-9">九、众筹与营销</h2>
+
+<p>众筹不是上线就有人买，它是一次提前三周就开始的预售。</p>
+
+<h3>（一）目标设定</h3>
+
+<ul>
+  <li><strong>保底目标：</strong>8 万元（约 500 套，行业公认的"成功线"）；</li>
+  <li><strong>冲刺目标：</strong>25 万元（约 1500 套，覆盖首印与全部固定成本）；</li>
+  <li><strong>现实预期：</strong>10—15 万元 / 600—900 支持者（对标《绝无生还》到《伪人测试》区间）。</li>
+</ul>
+
+<p>把保底目标设低是刻意的：众筹页的"已达成"状态本身会带来转化，而学生团队没有二次冲刺的资源，第一波必须赢。</p>
+
+<h3>（二）预热：众筹的胜负在开页前</h3>
+
+<p>众筹金额的 60%—70% 来自上线后 72 小时内的"老粉"。因此预热期必须完成三件事：</p>
+
+<ol>
+  <li><strong>攒名单：</strong>在摩点"看好"、微信群、小红书建立意向名单，目标 500 人以上；</li>
+  <li><strong>给内容：</strong>每周 2 条开发日志（机制讲解、插画过程、测试翻车记录），让学生团队的"真实感"成为卖点；</li>
+  <li><strong>寄样品：</strong>向 30 位桌游区 UP 主与店主寄白盒样品，换取试玩视频与开箱内容——这是性价比最高的一笔营销支出。</li>
+</ol>
+
+<h3>（三）众筹页的五个必备模块</h3>
+
+<ol>
+  <li><strong>30 秒视频：</strong>不拍剧情，直接拍四个人围桌、有人喊"别开枪"、然后尸潮翻卡。氛围优先于解释。</li>
+  <li><strong>一句话卖点：</strong>声音会要了你的命。</li>
+  <li><strong>机制图解：</strong>三张图讲清噪音轨、弹药池、感染卡。</li>
+  <li><strong>实物与规格：</strong>卡牌张数、版图尺寸、盒子大小，写得越具体，信任度越高。</li>
+  <li><strong>团队与进度：</strong>真实姓名、真实照片、真实排期。学生身份是劣势，但"透明"可以把它变成可信度。</li>
+</ol>
+
+<h3>（四）档位设计</h3>
+
+<table>
+  <caption>表 14　众筹档位设计</caption>
+  <thead>
+    <tr><th>档位</th><th>价格</th><th>内容</th><th>目的</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>早鸟</td><td>138 元</td><td>本体 + 全部解锁项</td><td>冲首日数据</td></tr>
+    <tr><td>标准</td><td>168 元</td><td>本体 + 全部解锁项</td><td>主力档</td></tr>
+    <tr><td>双人</td><td>318 元</td><td>两套本体</td><td>提高客单价</td></tr>
+    <tr><td>收藏</td><td>268 元</td><td>本体 + 金属骰 + 编号卡</td><td>制造价格锚点</td></tr>
+    <tr><td>无偿支持</td><td>任意</td><td>电子版感谢状</td><td>拉支持人数</td></tr>
+  </tbody>
+</table>
+
+<h3>（五）风控线</h3>
+
+<ul>
+  <li>上线 7 天未达 4 万元 → 立即启动社群催票与追加解锁项；</li>
+  <li>上线 15 天未达 6 万元 → 接受小批量方案，按实际金额下调首印，不硬撑；</li>
+  <li>任何情况下不承诺无法兑现的发货日期。</li>
+</ul>
+
+<h2 id="section-10">十、财务测算</h2>
+
+<p>以下测算均为估算，用于判断量级与风险区间，不作为对外承诺。</p>
+
+<h3>（一）固定投入（打样前 + 众筹准备）</h3>
+
+<table>
+  <caption>表 15　固定投入明细</caption>
+  <thead>
+    <tr><th>项目</th><th>金额（元）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>关键插画 24 张</td><td>15000</td></tr>
+    <tr><td>版图与盒面设计</td><td>5000</td></tr>
+    <tr><td>全卡面排版</td><td>6000</td></tr>
+    <tr><td>打样 2 轮（各 3 套）</td><td>7000</td></tr>
+    <tr><td>众筹页与视频</td><td>4000</td></tr>
+    <tr><td>展会、试玩会、物料</td><td>3000</td></tr>
+    <tr><td>寄样与物流</td><td>3000</td></tr>
+    <tr><td>备用金</td><td>7000</td></tr>
+    <tr><td>合计</td><td>约 67000</td></tr>
+  </tbody>
+</table>
+
+<h3>（二）三档情景</h3>
+
+<table>
+  <caption>表 16　三档销量情景测算</caption>
+  <thead>
+    <tr><th>情景</th><th>销量</th><th>营收</th><th>单套毛利</th><th>毛利合计</th><th>固定投入</th><th>项目净利</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>保守</td><td>500 套</td><td>8.4 万</td><td>约 70 元</td><td>3.5 万</td><td>6.7 万</td><td>约 −3.2 万</td></tr>
+    <tr><td>基准</td><td>1200 套</td><td>20.2 万</td><td>约 86 元</td><td>10.3 万</td><td>6.7 万</td><td>约 +3.6 万</td></tr>
+    <tr><td>乐观</td><td>2500 套</td><td>42.0 万</td><td>约 96 元</td><td>24.0 万</td><td>6.7 万</td><td>约 +17.3 万</td></tr>
+  </tbody>
+</table>
+
+<p>读法说明：</p>
+
+<ul>
+  <li>保守情景下的亏损（约 3 万元）本质上是"用 6.7 万固定投入换回 500 套成品库存"，不是现金流失，后续可通过零售与展会慢慢消化；</li>
+  <li><strong>回本线约 780 套</strong>，这条线必须在预热期就被验证——如果意向登记不到 500 人，说明需求不成立，应当暂停而不是硬上；</li>
+  <li>乐观情景的利润主要来自规模摊薄，因此"多卖"比"提价"更重要。</li>
+</ul>
+
+<h2 id="section-11">十一、风险与应对</h2>
+
+<table>
+  <caption>表 17　主要风险与应对措施</caption>
+  <thead>
+    <tr><th>风险</th><th>可能性</th><th>影响</th><th>应对</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>内容量失控，越做越大</td><td>高</td><td>高</td><td>上线前锁定 147 张卡上限，任何新增机制必须替换旧机制，不允许叠加</td></tr>
+    <tr><td>数值失衡，胜率离谱</td><td>高</td><td>中</td><td>每轮测试记录胜率与失败原因；目标区间 25%—45%；M2 设硬性熔断点</td></tr>
+    <tr><td>学生时间碎片化，进度断裂</td><td>高</td><td>高</td><td>里程碑绑定学期与假期；每个里程碑有唯一责任人；不设"大家有空就做"的任务</td></tr>
+    <tr><td>众筹不达标</td><td>中</td><td>高</td><td>目标设 8 万保底；预热期意向登记 500 人为上线前置条件</td></tr>
+    <tr><td>印厂起订量与账期</td><td>中</td><td>中</td><td>备选 2 家印厂；先付 50% 定金；合同中写明逾期赔付</td></tr>
+    <tr><td>美术风格不统一</td><td>中</td><td>中</td><td>先出风格指南再开工；所有插画同一色调卡；不接受"个人风格优先"</td></tr>
+    <tr><td>版权与抄袭争议</td><td>低</td><td>高</td><td>原创命名与世界观；不照搬任何现有作品的卡面构图与图标体系；保留创作过程文件</td></tr>
+    <tr><td>盗版</td><td>中</td><td>低</td><td>实体印刷成本高、开模件少，盗版动力有限；以防伪编号卡与售后登记应对</td></tr>
+    <tr><td>团队散伙</td><td>中</td><td>高</td><td>署名、分配、退出三项书面约定，在 M1 之前签完</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-12">十二、下一步 30 天</h2>
+
+<p>不需要钱，只需要时间。以下七件事在 30 天内可以全部完成：</p>
+
+<ol>
+  <li>用 A4 纸 + 硬币做出 v0.1 原型，自己打三局，记录所有"卡住"的地方；</li>
+  <li>写出第一版规则书（哪怕只有 4 页），强迫自己把口头规则变成文字；</li>
+  <li>拉 5 个没玩过的人测一次，只观察不说教，记录他们在哪一步停下来；</li>
+  <li>把卡表整理成 Excel，标出每张卡的作用与出现频率，删掉从未被打出的卡；</li>
+  <li>定下 4 个角色的能力，测一轮"角色组合是否让难度变化明显"；</li>
+  <li>找 2 位美术方向的同学，出一张风格测试图（同一张卡，两种画法）；</li>
+  <li>建一个开发日志账号，发第一条内容——从第一天就开始攒人。</li>
+</ol>
+
+<div class="note">
+  &nbsp;&nbsp;30 天后的判断标准只有一句话：如果第三局结束时，测试者主动说"再来一局"，这个项目就值得继续；如果他们说"挺有意思的"，那就再改一版。
+</div>
+
+<div class="appendix">
+<h2 id="section-13">附录：数据来源</h2>
+
+<ol>
+  <li>伽马数据（CNG）《中国桌游发展研究报告》2025 年度数据，经凤凰网、界面新闻、腾讯新闻等媒体转载。</li>
+  <li>摩点众筹平台桌游类公开项目页（2025 年数据，含《三角机构》《空寂之钟》《绝无生还》等）。</li>
+  <li>行业访谈：宁波易溶文化联合创始人陆良锐关于原创桌游众筹规模与起订量的表述（凤凰网报道）。</li>
+</ol>
+
+<p>说明：BOM 成本、定价与财务测算为基于国内印厂公开报价区间的估算，实际以打样报价为准；市场数据引用自第三方研究机构，口径以其原始定义为准。</p>
+
+<p>待补充：美术风格测试图、原型测试记录、印厂初步报价单。</p>
+</div>
+
+</section>
+</body>
+</html>

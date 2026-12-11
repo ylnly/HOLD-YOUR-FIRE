@@ -1,0 +1,43 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 26 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 84 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>这是什么产品</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>标准盒装 · 无模型</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 18, height: 190 }}>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 24, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>人数</Text>
+                <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>1—4</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55 }}>支持单人双角色</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 24, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>单局时长</Text>
+                <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>60—90</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55 }}>分钟，一晚能打两三局</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 24, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>众筹价</Text>
+                <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#C05A2A', lineHeight: 1 }}>168</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55 }}>元，零售 218 元</Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 18, flex: 1 }}>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 24, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>首印</Text>
+                <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>1500</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55 }}>套，工厂起订 1000 套</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 24, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>目标胜率</Text>
+                <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>35—45</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55 }}>%，首局约 25%</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 24, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>组件</Text>
+                <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>147</Text>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.55 }}>张卡 + 版图 + 纸板标记</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>06 / 14</Text>
+</Slide>

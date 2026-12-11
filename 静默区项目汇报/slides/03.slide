@@ -1,0 +1,41 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 30 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 84 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>盘子小，但在变厚</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>2025 中国桌游市场</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, flex: 1 }}>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 28, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>全口径市场规模</Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                    <Text style={{ fontSize: 76, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>78.25</Text>
+                    <Text style={{ fontSize: 24, color: '#E8E4DC', opacity: 0.55, marginBottom: 10 }}>亿元</Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.55, lineHeight: 1.6 }}>其中电子桌游约占 55%</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 28, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>实体桌游实际盘子</Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                    <Text style={{ fontSize: 76, fontWeight: 'bold', color: '#C05A2A', lineHeight: 1 }}>35</Text>
+                    <Text style={{ fontSize: 24, color: '#E8E4DC', opacity: 0.55, marginBottom: 10 }}>亿元</Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.55, lineHeight: 1.6 }}>不到整个游戏市场的 2%</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 28, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>两平台预售金额</Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                    <Text style={{ fontSize: 76, fontWeight: 'bold', color: '#E8E4DC', lineHeight: 1 }}>0.92</Text>
+                    <Text style={{ fontSize: 24, color: '#E8E4DC', opacity: 0.55, marginBottom: 10 }}>亿元</Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.55, lineHeight: 1.6 }}>五年增长 76.92%，2026 预计 1.1 亿</Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 44, height: 2, background: '#C05A2A' }} />
+            <Text style={{ fontSize: 16, color: '#E8E4DC', opacity: 0.6 }}>
+                23.87 万人参与预售，比 2021 年翻了一倍——核心玩家在扩大，且购买行为正向众筹集中
+            </Text>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>03 / 14</Text>
+</Slide>

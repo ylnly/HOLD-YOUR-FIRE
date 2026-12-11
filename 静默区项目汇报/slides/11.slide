@@ -1,0 +1,70 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 24 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 76 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>五个角色，分三批到位</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>团队配置</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', flex: 1, gap: 40 }}>
+            <Box style={{ flex: 1, flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', paddingBottom: 8, borderBottom: '1px solid rgba(232,228,220,0.2)' }}>
+                    <Text style={{ width: 190, fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>角色</Text>
+                    <Text style={{ flex: 1, fontSize: 14, color: '#E8E4DC', opacity: 0.45 }}>核心职责</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 13, paddingBottom: 13, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ width: 190, fontSize: 16, color: '#E8E4DC' }}>主设计师</Text>
+                    <Text style={{ flex: 1, fontSize: 15, color: '#E8E4DC', opacity: 0.65 }}>规则、数值、测试主持</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 13, paddingBottom: 13, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ width: 190, fontSize: 16, color: '#E8E4DC' }}>美术</Text>
+                    <Text style={{ flex: 1, fontSize: 15, color: '#E8E4DC', opacity: 0.65 }}>24 张关键插画、风格指南</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 13, paddingBottom: 13, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ width: 190, fontSize: 16, color: '#E8E4DC' }}>平面排版</Text>
+                    <Text style={{ flex: 1, fontSize: 15, color: '#E8E4DC', opacity: 0.65 }}>卡面、版图、规则书、众筹页</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 13, paddingBottom: 13, borderBottom: '1px solid rgba(232,228,220,0.12)' }}>
+                    <Text style={{ width: 190, fontSize: 16, color: '#E8E4DC' }}>运营</Text>
+                    <Text style={{ flex: 1, fontSize: 15, color: '#E8E4DC', opacity: 0.65 }}>社群、预热、UP 主对接、客服</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', paddingTop: 13, paddingBottom: 13, borderBottom: '1px solid rgba(232,228,220,0.2)' }}>
+                    <Text style={{ width: 190, fontSize: 16, color: '#E8E4DC' }}>供应链</Text>
+                    <Text style={{ flex: 1, fontSize: 15, color: '#E8E4DC', opacity: 0.65 }}>打样、印厂、物流、工期</Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.5, marginTop: 16, lineHeight: 1.7 }}>
+                    前两个阶段，平面可由美术兼、供应链可由主设计师兼，2—3 人就能推进。
+                </Text>
+            </Box>
+            <Box style={{ width: 330, flexDirection: 'column', gap: 14 }}>
+                <Text style={{ fontSize: 15, color: '#C05A2A' }}>到位节奏</Text>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.55, width: 96 }}>M0—M1</Text>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#E8E4DC' }}>2 人</Text>
+                </Box>
+                <Box style={{ height: 1, background: '#E8E4DC', opacity: 0.12 }} />
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.55, width: 96 }}>M2</Text>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#E8E4DC' }}>3 人</Text>
+                </Box>
+                <Box style={{ height: 1, background: '#E8E4DC', opacity: 0.12 }} />
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.55, width: 96 }}>M3</Text>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#E8E4DC' }}>4 人</Text>
+                </Box>
+                <Box style={{ height: 1, background: '#E8E4DC', opacity: 0.12 }} />
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.55, width: 96 }}>M4</Text>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#E8E4DC' }}>5 人</Text>
+                </Box>
+                <Box style={{ height: 1, background: '#E8E4DC', opacity: 0.12 }} />
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.55, width: 96 }}>M5—M6</Text>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#C05A2A' }}>6 人</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#E8E4DC', opacity: 0.45, marginTop: 6, lineHeight: 1.7 }}>
+                    打样之后必须分工到人，否则一定崩。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>11 / 14</Text>
+</Slide>

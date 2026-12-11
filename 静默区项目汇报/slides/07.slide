@@ -1,0 +1,41 @@
+<Slide style={{ width: 1280, height: 720, background: '#0E1216', padding: '44px 64px 28px 64px', position: 'relative' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 26 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 18, height: 84 }}>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#E8E4DC' }}>三条压迫感支柱</Text>
+            <Text style={{ fontSize: 17, color: '#E8E4DC', opacity: 0.45, marginBottom: 8 }}>机制设计</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, flex: 1 }}>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 30, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 15, color: '#C05A2A' }}>支柱 01</Text>
+                <Box style={{ flexDirection: 'column', gap: 14 }}>
+                    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#E8E4DC' }}>噪音即生命值</Text>
+                    <Text style={{ fontSize: 16, color: '#E8E4DC', opacity: 0.65, lineHeight: 1.85 }}>
+                        威胁轨分三段，每跨一段翻一次尸潮卡。战斗不再是免费的，而是全场最贵的动作。
+                    </Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.4 }}>把"打不打"变成成本问题</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 30, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 15, color: '#C05A2A' }}>支柱 02</Text>
+                <Box style={{ flexDirection: 'column', gap: 14 }}>
+                    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#E8E4DC' }}>公共弹药池</Text>
+                    <Text style={{ fontSize: 16, color: '#E8E4DC', opacity: 0.65, lineHeight: 1.85 }}>
+                        四人共 24 发，放在版图中央。谁拿、拿几发，每一局都要吵一次。
+                    </Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.4 }}>制造队内资源政治</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#182028', borderRadius: 6, padding: 30, flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 15, color: '#C05A2A' }}>支柱 03</Text>
+                <Box style={{ flexDirection: 'column', gap: 14 }}>
+                    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#E8E4DC' }}>感染潜伏</Text>
+                    <Text style={{ fontSize: 16, color: '#E8E4DC', opacity: 0.65, lineHeight: 1.85 }}>
+                        被咬后抽一张卡，卡背朝上，两个回合后翻开。翻开前，你可以选择隐瞒。
+                    </Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#E8E4DC', opacity: 0.4 }}>把"信任"变成一个卡牌动作</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 64, bottom: 28, fontSize: 13, color: '#E8E4DC', opacity: 0.45 }}>07 / 14</Text>
+</Slide>

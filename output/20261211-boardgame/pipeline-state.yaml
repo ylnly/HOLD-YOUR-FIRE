@@ -1,0 +1,36 @@
+request_id: "20261211-boardgame"
+entry_type: full_pipeline
+current_stage: S3
+output_docx_path: "C:\\Users\\user\\WorkBuddy\\2026-12-11-10-45-35\\output\\20261211-boardgame\\stage3\\静默区-丧尸生存桌游项目企划书.docx"
+output_docx_user_specified: false
+stage_1:
+  status: completed
+  executor: doc-writer
+  route: general_writing
+  genre: general
+  expert_used: general-writer
+  output_path: "stage1/final_draft.md"
+  critic_decision: null
+stage_2:
+  status: completed
+  executor: doc-formatter
+  route: html
+  html_sub: template
+  genre: business-report
+  template_used: business-report
+  output_path: "stage2/formatted-静默区企划书.html"
+  output_format: html
+  skills_invoked: ["design-token", "doc-typeset", "html-review"]
+  design_tokens_path: "stage2/design_tokens.json"
+  html_review_attempts: 1
+  fallback: false
+stage_3:
+  status: completed
+  executor: doc-converter
+  input_format: html
+  output_path: "C:\\Users\\user\\WorkBuddy\\2026-12-11-10-45-35\\output\\20261211-boardgame\\stage3\\静默区-丧尸生存桌游项目企划书.docx"
+  skill_used: ["html-to-docx"]
+  present_files_opened: true
+  fallback: false
+  fallback_reason: null
+consistency_check: passed
