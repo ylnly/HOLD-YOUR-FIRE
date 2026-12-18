@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="AH0z1zRuKjc1tvhNAIQFbH">
+<head data-page-node-id="pjPRDZZPr6KuKp0ZOCNfHp">
+<meta charset="utf-8" data-page-node-id="DizZIscvlyn0xblCACxBDt">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="kLDwtU8twfmeoCA6WffXCg">
+<meta name="color-scheme" content="light" data-page-node-id="4zGFbDbWGf1ZTXxFxb1oB3">
+<title>静默区 · 地图工作台</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    color: #1e1b16;
+    background-color: #f3efe6;
+    background-image: radial-gradient(#e2dccd 1px, transparent 1px);
+    background-size: 22px 22px;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    max-width: 1360px; margin: 0 auto; padding: 18px 22px 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    background: #1e1b16; color: #fdf7e9;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 17px; letter-spacing: .5px;
+    box-shadow: 0 4px 10px rgba(30, 27, 22, .18);
+  }
+  .brand h1 { margin: 0; font-size: 19px; letter-spacing: .2px; }
+  .brand h1 small { font-weight: 600; color: #8a8171; font-size: 12.5px; margin-left: 6px; letter-spacing: 0; }
+  .brand .sub { margin: 2px 0 0; font-size: 12px; color: #8a8171; }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .save-state { font-size: 12px; color: #8a8171; margin-right: 4px; white-space: nowrap; }
+
+  /* ---------- 按钮 ---------- */
+  .btn {
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 7px 13px; border-radius: 9px;
+    border: 1px solid #d8cfba; background: #fffdf8; color: #3b3529;
+    cursor: pointer; transition: background .12s, border-color .12s, color .12s;
+    user-select: none;
+  }
+  .btn:hover { background: #f6f0e2; }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: transparent; }
+  .btn.small { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+  .btn.active { background: #0e7490; border-color: #0e7490; color: #fff; }
+  .btn.primary { background: #c2410c; border-color: #c2410c; color: #fff; }
+
+  /* ---------- 主体 ---------- */
+  main {
+    max-width: 1360px; margin: 0 auto; padding: 8px 22px 10px;
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(360px, .7fr);
+    gap: 18px; align-items: start;
+  }
+  @media (max-width: 1040px) { main { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: #fffdf8; border: 1px solid #e3dccb; border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(60, 48, 24, .06);
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .panel-head h2 { margin: 0; font-size: 16px; letter-spacing: .3px; }
+  .muted { font-size: 12px; color: #8a8171; }
+  .sec-title {
+    margin: 18px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em;
+    color: #8a8171; text-transform: uppercase;
+  }
+  .sec-title:first-child { margin-top: 0; }
+
+  /* ---------- 摆法图 tabs ---------- */
+  .tabs { display: flex; gap: 4px; background: #f1ebdd; padding: 4px; border-radius: 11px; flex-wrap: wrap; }
+  .tab {
+    border: 0; background: transparent; padding: 6px 12px; border-radius: 8px;
+    font-family: inherit; font-size: 12.5px; font-weight: 600; color: #6b6252;
+    cursor: pointer; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .tab:hover { color: #1e1b16; }
+  .tab.active { background: #fffdf8; color: #1e1b16; box-shadow: 0 1px 3px rgba(60, 48, 24, .16); }
+
+  .layout-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .layout-meta .field { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #6b6252; }
+  .text-input, .layout-note textarea {
+    font-family: inherit; font-size: 13px; color: #1e1b16;
+    border: 1px solid #dcd4c1; background: #fffdf8; border-radius: 8px;
+    padding: 5px 9px; outline: none;
+  }
+  .text-input:focus, .layout-note textarea:focus {
+    border-color: #c2410c; box-shadow: 0 0 0 3px rgba(194, 65, 12, .10);
+  }
+  #layoutName { width: 170px; font-weight: 700; }
+  .spacer { flex: 1 1 auto; }
+
+  /* ---------- 棋盘 ---------- */
+  .board-wrap { width: 100%; max-width: 800px; margin: 0 auto; }
+  .board {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px;
+    background: #efe8d9; padding: 11px; border-radius: 18px;
+    border: 1px solid #e0d7c3;
+  }
+  .cell {
+    position: relative; min-height: 132px; aspect-ratio: 1.12 / 1;
+    border-radius: 13px; border: 1.5px solid #ddd5c3; background: #fbf8f1;
+    padding: 10px 11px; display: flex; flex-direction: column;
+    cursor: pointer; user-select: none;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .cell:focus-visible { outline: 3px solid #c2410c; outline-offset: 2px; }
+  .cell.empty {
+    border-style: dashed; background: transparent; border-color: #cfc5ae;
+    align-items: center; justify-content: center;
+  }
+  .cell-empty { font-size: 12px; font-weight: 600; color: #b0a693; letter-spacing: .1em; }
+  .cell.filled:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(60, 48, 24, .12); }
+  .cell.can-drop { border-color: #c2410c; }
+  .cell.empty.can-drop { background: #fff4ec; color: #c2410c; }
+  .cell.empty.can-drop .cell-empty { color: #c2410c; }
+  .cell.drag-over { outline: 3px solid #c2410c; outline-offset: 2px; }
+  .quiet-mode .cell.filled { cursor: crosshair; }
+
+  .cell.theme-plain  { background: #fbf8f1; border-color: #ddd5c3; }
+  .cell.theme-evac   { background: #eef7ec; border-color: #b7d9b1; }
+  .cell.theme-radio  { background: #edf3ff; border-color: #b6c9f2; }
+  .cell.theme-tower  { background: #fff4e1; border-color: #efc68c; }
+  .cell.theme-center { background: #f4eeff; border-color: #ccbaf0; }
+
+  .cell-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+  .num, .cell-num {
+    width: 30px; height: 30px; border-radius: 9px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; color: #fff; background: #6b6353;
+    cursor: grab; user-select: none;
+  }
+  .num:active, .cell-num:active { cursor: grabbing; }
+  .cell-num { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
+  .theme-evac   .num, .theme-evac   .cell-num { background: #2f7d3a; }
+  .theme-radio  .num, .theme-radio  .cell-num { background: #3b5fc4; }
+  .theme-tower  .num, .theme-tower  .cell-num { background: #c2740d; }
+  .theme-center .num, .theme-center .cell-num { background: #6b46c1; }
+
+  .cell-pills { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+  .pill { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; white-space: nowrap; line-height: 1.55; }
+  .p-evac   { background: #2f7d3a; color: #fff; }
+  .p-radio  { background: #3b5fc4; color: #fff; }
+  .p-tower  { background: #c2740d; color: #fff; }
+  .p-center { background: #6b46c1; color: #fff; }
+  .p-plain  { background: #ebe4d4; color: #7a7162; }
+
+  .cell-name {
+    font-weight: 700; font-size: 17px; line-height: 1.25; margin: 8px 0 6px;
+    flex: 1; display: flex; align-items: center; overflow-wrap: anywhere;
+  }
+  .cell-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; }
+  .cell-sp { display: inline-flex; align-items: center; }
+  .sp-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    border: 1.5px solid #b3a88f; margin-right: 3px;
+  }
+  .sp-dot.on { background: #8a7f69; border-color: #8a7f69; }
+  .quiet-badge {
+    background: #0e7490; color: #fff; font-size: 11px; font-weight: 700;
+    border-radius: 999px; padding: 1px 9px; letter-spacing: .05em;
+  }
+  .cell.quiet { box-shadow: inset 0 0 0 2.5px #0e7490, 0 0 0 3px rgba(14, 116, 144, .14); }
+  .cell.quiet.filled:hover { box-shadow: inset 0 0 0 2.5px #0e7490, 0 0 0 3px rgba(14, 116, 144, .18), 0 7px 16px rgba(60, 48, 24, .12); }
+
+  .hint { margin: 10px 2px 0; font-size: 12.5px; color: #8a8171; min-height: 19px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chk { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 7px; border: 1px solid transparent; }
+  .chk.ok   { background: #e7f4e8; color: #23662e; }
+  .chk.warn { background: #fdece7; color: #b0341a; border-color: #f3c4b6; }
+  .chk.tip  { background: #fdf4dc; color: #8a5a08; border-color: #f0dca8; }
+  .chk.info { background: #eef0f4; color: #4a5364; }
+
+  .layout-note { margin-top: 14px; }
+  .layout-note label { display: block; font-size: 12px; font-weight: 700; color: #8a8171; margin-bottom: 5px; letter-spacing: .04em; }
+  .layout-note textarea { width: 100%; resize: vertical; min-height: 54px; line-height: 1.55; }
+
+  /* ---------- 板块列表 ---------- */
+  .tile-list { display: flex; flex-direction: column; gap: 9px; }
+  .tile-card {
+    display: flex; gap: 10px; border: 1px solid #e6dfce; background: #fbf8f1;
+    border-radius: 13px; padding: 10px 11px;
+    transition: border-color .12s, box-shadow .12s, background .12s;
+  }
+  .tile-card .num { align-self: flex-start; margin-top: 2px; }
+  .tile-card:hover { border-color: #d3c9b2; }
+  .tile-card.picked {
+    border-color: #c2410c; background: #fff8f2;
+    box-shadow: 0 0 0 2px rgba(194, 65, 12, .16);
+  }
+  .tile-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .name-input {
+    width: 100%; font-family: inherit; font-weight: 700; font-size: 14.5px; color: #1e1b16;
+    border: 1px solid transparent; background: transparent; border-radius: 7px;
+    padding: 2px 6px; margin-left: -6px; outline: none;
+  }
+  .name-input:hover { background: #f2ecdf; }
+  .name-input:focus { background: #fff; border-color: #c9bfa8; box-shadow: 0 0 0 3px rgba(194, 65, 12, .10); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.5;
+    border: 1px solid #dcd4c1; background: #fffdf8; color: #6b6252;
+    border-radius: 999px; padding: 2px 9px; cursor: pointer;
+    transition: background .1s, color .1s, border-color .1s;
+  }
+  .chip:hover { border-color: #b8ac93; color: #3b3529; }
+  .chip.on.evac   { background: #2f7d3a; border-color: #2f7d3a; color: #fff; }
+  .chip.on.radio  { background: #3b5fc4; border-color: #3b5fc4; color: #fff; }
+  .chip.on.tower  { background: #c2740d; border-color: #c2740d; color: #fff; }
+  .chip.on.center { background: #6b46c1; border-color: #6b46c1; color: #fff; }
+  .meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sp { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #6b6252; white-space: nowrap; }
+  .sp-btn {
+    width: 22px; height: 22px; border-radius: 6px; border: 1px solid #dcd4c1; background: #fffdf8;
+    color: #4a4438; font-weight: 700; font-size: 14px; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .sp-btn:hover { background: #f2ecdf; }
+  .sp-val { min-width: 14px; text-align: center; font-weight: 700; color: #1e1b16; }
+  .note-input {
+    flex: 1; min-width: 110px; font-family: inherit; font-size: 12.5px; color: #6b6252;
+    border: 1px solid transparent; background: transparent; border-radius: 7px;
+    padding: 3px 6px; outline: none;
+  }
+  .note-input:hover { background: #f2ecdf; }
+  .note-input:focus { background: #fff; border-color: #c9bfa8; color: #1e1b16; }
+
+  footer {
+    max-width: 1360px; margin: 0 auto; padding: 2px 24px 26px;
+    font-size: 12px; color: #8a8171; line-height: 1.7;
+  }
+  footer b { color: #6b6252; }
+
+  @media (max-width: 560px) {
+    .topbar { padding: 14px 14px 6px; }
+    main { padding: 6px 14px 8px; gap: 12px; }
+    .panel { padding: 13px; border-radius: 14px; }
+    .cell { min-height: 102px; padding: 8px; }
+    .cell-name { font-size: 14.5px; }
+    .cell-pills { display: none; }
+    footer { padding: 2px 16px 22px; }
+  }
+</style>
+</head>
+<body data-page-node-id="62ZTx5FEYRrbq5ft8M0SKu">
+
+<header class="topbar" data-page-node-id="Vx1BQpzMWSaHiUHUwOaChG">
+  <div class="brand" data-page-node-id="8VpXSLyUZBOasplgTbOyN5">
+    <div class="brand-mark" data-page-node-id="86U8BNj71GyBMCVGUpWEhx">静</div>
+    <div data-page-node-id="Yf4UeuxBxHA4OveAi3SbyQ">
+      <h1 data-page-node-id="TxSipvZAtlTVK0Ue6QjwFJ">静默区 · 地图工作台 <small data-page-node-id="7HxRWooDDgQD0NaQK999BV">HOLD YOUR FIRE</small></h1>
+      <p class="sub" data-page-node-id="ZaHjd1j2FvKP1d6R42FY49">v0.7 地图板块 · 8 块区域板块 / 3 张摆法图 · 独立文件，不改动任何 md 文档</p>
+    </div>
+  </div>
+  <div class="actions" data-page-node-id="ugfAxydjsh7Fm0NH4PzaH0">
+    <span id="saveState" class="save-state" data-page-node-id="wHpX2d40CrFGsc8iPS18Em">本地草稿</span>
+    <button id="btnExport" class="btn" type="button" data-page-node-id="Yz3LMXjLXwm698FJuxgECE">导出 JSON</button>
+    <label class="btn" for="fileImport" data-page-node-id="lALclADxViGi0ZKTuaNA7X">导入 JSON</label>
+    <input type="file" id="fileImport" accept="application/json,.json" hidden data-page-node-id="hWdZMmyF3G3OQoVMR5f2TC">
+    <button id="btnResetAll" class="btn ghost" type="button" data-page-node-id="wl76huPtxJbMTIovedpIjv">恢复默认示例</button>
+  </div>
+</header>
+
+<main data-page-node-id="aKBhCdqEEvyCCglP2vZDCA">
+  <!-- ============ 左：摆法图 ============ -->
+  <section class="panel" data-page-node-id="JQF2kP7sC9VEXGolGDQ4KO">
+    <div class="panel-head" data-page-node-id="AmJucQfweWuh2cmXAJPRGJ">
+      <h2 data-page-node-id="JhkErJ13XSaH0LEQ1dwVha">摆法图</h2>
+      <div class="tabs" id="layoutTabs" role="tablist" data-page-node-id="oVpCVN1mdjUy3a9I71I8AF"></div>
+    </div>
+
+    <div class="layout-meta" data-page-node-id="SyapsFXOWCAQj9PfkUQQ8L">
+      <label class="field" data-page-node-id="BpvsARRnb8GRWa4XJRPb5N">图名 <input id="layoutName" class="text-input" placeholder="摆法名称" maxlength="24" data-page-node-id="UBPjN1SzXazClkl2QPd8FC"></label>
+      <span class="spacer" data-page-node-id="ocRfgcoz7CjAd0M4GQjJBx"></span>
+      <button id="btnQuietMode" class="btn small" type="button" data-page-node-id="RLTBlavLUjm51gE50CAoFU">标记开局静默区</button>
+      <button id="btnClearLayout" class="btn small ghost" type="button" data-page-node-id="76176toM83hMQFDzXJKEtL">清空本图</button>
+    </div>
+
+    <div class="board-wrap" data-page-node-id="fwYnvLNScZOKLIwwmnvhpD">
+      <div id="board" class="board" aria-label="摆法图（3×3 格）" data-page-node-id="Nfcg5BeyuAN4WxcdoojM5D"></div>
+    </div>
+
+    <div id="boardHint" class="hint" data-page-node-id="BVQUKpH2wK9YeZhVU4av3J"></div>
+    <div id="checks" class="checks" data-page-node-id="3SIY3lZt6CNhvc34wRXYK7"></div>
+
+    <div class="layout-note" data-page-node-id="UlHKmzSFICSf4RId83Ts2m">
+      <label for="layoutNote" data-page-node-id="8zX3saYNhBibj45WEU455I">摆法说明（记给规则书用）</label>
+      <textarea id="layoutNote" rows="2" placeholder="这张摆法图的思路 / 特点 / 适合什么局…" maxlength="200"></textarea>
+    </div>
+  </section>
+
+  <!-- ============ 右：8 块板块 ============ -->
+  <aside class="panel" data-page-node-id="Wigi0NORD9vHjSa0CrPO9L">
+    <div class="panel-head" data-page-node-id="zNuS5dQbecD6vs0sTaTptF">
+      <h2 data-page-node-id="owdJJnxPYFXAHlBnTis8yu">8 块板块</h2>
+      <span class="muted" data-page-node-id="hiqgRQtAPwTcMpkSMR9yMr">拖编号到图上，或点板块再点格子</span>
+    </div>
+    <div id="tileList" class="tile-list" data-page-node-id="8VaQgD49OyXJClwDWXNah7"></div>
+  </aside>
+</main>
+
+<footer data-page-node-id="ECkRoELTLZcHDpX6UQRS9j">
+  <b data-page-node-id="lB32UTahs4nSSlJ2cIwNMs">怎么用：</b>右边改区域名称、角色（广播站 / 信号塔 / 中心板 / 撤离点）和搜索点数量；左边切 3 张摆法图，拖动或点选把 8 块板块摆进 3×3 格子里。<b data-page-node-id="KHLJ32hYYKUMAc0oWnNiwm">「标记开局静默区」</b>打开后点板块即可打 / 取消静默标记。<br data-page-node-id="lJ8ntZL16D1iu0AiD1VDH3">
+  <b data-page-node-id="xXOWMzSGkG86vEbwj4wCji">数据：</b>所有修改自动存在本机浏览器（localStorage），不上传、不写入任何 md 文档；需要备份或换电脑时用「导出 JSON」，回来用「导入 JSON」还原。3×3 的 9 个格子里总有 1 格留空（如 A 图右下角）；空角是故意留的，让路线有地方绕。
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'qbf-map-workbench-v1';
+
+  var DEFAULT_STATE = {
+    version: 1,
+    tiles: [
+      { id: 1, name: '西关检查站', role: 'none',   evac: true,  sp: 2, note: '撤离点 · 西侧高架下' },
+      { id: 2, name: '老电视塔',   role: 'tower',  evac: false, sp: 1, note: '信号塔所在' },
+      { id: 3, name: '批发市场',   role: 'none',   evac: false, sp: 3, note: '物资最多' },
+      { id: 4, name: '市政广场',   role: 'center', evac: false, sp: 2, note: '团队模式起点' },
+      { id: 5, name: '广播大楼',   role: 'radio',  evac: false, sp: 2, note: '广播站所在' },
+      { id: 6, name: '社区医院',   role: 'none',   evac: false, sp: 2, note: '药品偏多' },
+      { id: 7, name: '地铁口',     role: 'none',   evac: false, sp: 2, note: '通道 / 绕路' },
+      { id: 8, name: '东桥头',     role: 'none',   evac: true,  sp: 1, note: '撤离点 · 东侧桥' }
+    ],
+    layouts: [
+      {
+        id: 'A', name: '摆法 A · 对角撤离',
+        cells: [2, 5, 1, 3, 4, 6, 8, 7, 0],
+        quiet: [3],
+        note: '信号塔在西北角，两个撤离点分居东北 / 西南对角，中间隔着中心板。适合第一次开。'
+      },
+      {
+        id: 'B', name: '摆法 B · 折返',
+        cells: [1, 5, 2, 7, 4, 6, 0, 3, 8],
+        quiet: [7],
+        note: '西南角留空，西侧要绕一步；信号塔在东北角，两个撤离点距中心各 2 步。'
+      },
+      {
+        id: 'C', name: '摆法 C · 南侧缺口',
+        cells: [8, 6, 2, 3, 4, 5, 0, 7, 1],
+        quiet: [7],
+        note: '西南角留空；信号塔与广播站同在东侧上下相邻；两个撤离点分居西北 / 东南对角。'
+      }
+    ]
+  };
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------------- 状态 ---------------- */
+
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (!Array.isArray(raw.tiles) || raw.tiles.length !== 8) return null;
+    if (!Array.isArray(raw.layouts) || raw.layouts.length === 0) return null;
+
+    var tiles = raw.tiles.map(function (t, i) {
+      var role = ['radio', 'tower', 'center', 'none'].indexOf(t.role) >= 0 ? t.role : 'none';
+      var sp = Number(t.sp);
+      if (!isFinite(sp)) sp = 2;
+      return {
+        id: Number(t.id) || (i + 1),
+        name: String(t.name == null ? '' : t.name),
+        role: role,
+        evac: !!t.evac,
+        sp: Math.max(0, Math.min(6, Math.round(sp))),
+        note: String(t.note == null ? '' : t.note)
+      };
+    });
+
+    var ids = {};
+    tiles.forEach(function (t) { ids[t.id] = true; });
+    if (Object.keys(ids).length !== 8) return null;
+    function hasTile(v) { return !!ids[v]; }
+
+    var layouts = raw.layouts.slice(0, 3).map(function (l, i) {
+      var letter = String.fromCharCode(65 + i);
+      var cells = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+      if (Array.isArray(l.cells)) {
+        var seen = {};
+        for (var k = 0; k < 9; k++) {
+          var v = Number(l.cells[k]);
+          if (hasTile(v) && !seen[v]) { cells[k] = v; seen[v] = true; }
+        }
+      }
+      var quiet = [];
+      if (Array.isArray(l.quiet)) {
+        l.quiet.forEach(function (q) {
+          var v = Number(q);
+          if (hasTile(v) && quiet.indexOf(v) < 0) quiet.push(v);
+        });
+      }
+      return {
+        id: String(l.id || letter),
+        name: String(l.name == null ? ('摆法 ' + letter) : l.name),
+        cells: cells,
+        quiet: quiet,
+        note: String(l.note == null ? '' : l.note)
+      };
+    });
+
+    return { version: 1, tiles: tiles, layouts: layouts };
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var s = normalizeState(JSON.parse(raw));
+        if (s) return s;
+      }
+    } catch (e) { /* 忽略损坏的本地草稿 */ }
+    return clone(DEFAULT_STATE);
+  }
+
+  var state = loadState();
+  var currentLayoutId = state.layouts[0].id;
+  var pickedTileId = null;
+  var quietMode = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var boardEl = $('board');
+  var tileListEl = $('tileList');
+  var checksEl = $('checks');
+  var hintEl = $('boardHint');
+
+  function currentLayout() {
+    for (var i = 0; i < state.layouts.length; i++) {
+      if (state.layouts[i].id === currentLayoutId) return state.layouts[i];
+    }
+    return state.layouts[0];
+  }
+  function tileById(id) {
+    id = Number(id);
+    for (var i = 0; i < state.tiles.length; i++) {
+      if (state.tiles[i].id === id) return state.tiles[i];
+    }
+    return null;
+  }
+  function tileTheme(t) {
+    if (!t) return 'plain';
+    if (t.role === 'radio') return 'radio';
+    if (t.role === 'tower') return 'tower';
+    if (t.role === 'center') return 'center';
+    if (t.evac) return 'evac';
+    return 'plain';
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 本地存储不可用 */ }
+    var el = $('saveState');
+    if (el) {
+      var d = new Date();
+      el.textContent = '已自动保存 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+  }
+
+  /* ---------------- 摆法图 ---------------- */
+
+  function renderTabs() {
+    var html = '';
+    state.layouts.forEach(function (l) {
+      html += '<button class="tab' + (l.id === currentLayoutId ? ' active' : '') +
+        '" type="button" role="tab" data-layout="' + esc(l.id) + '">' +
+        esc(l.name || ('摆法 ' + l.id)) + '</button>';
+    });
+    $('layoutTabs').innerHTML = html;
+  }
+
+  function syncQuietBtn() {
+    var b = $('btnQuietMode');
+    b.classList.toggle('active', quietMode);
+    b.textContent = quietMode ? '退出静默区标记' : '标记开局静默区';
+  }
+
+  function renderLayoutMeta() {
+    var lay = currentLayout();
+    $('layoutName').value = lay.name || '';
+    $('layoutNote').value = lay.note || '';
+    syncQuietBtn();
+  }
+
+  function dotsHTML(sp) {
+    var s = '';
+    for (var i = 0; i < 6; i++) s += '<i class="sp-dot' + (i < sp ? ' on' : '') + '"></i>';
+    return s;
+  }
+
+  function cellInnerHTML(id, lay) {
+    if (!id) return '<div class="cell-empty">空位</div>';
+    var t = tileById(id);
+    if (!t) return '<div class="cell-empty">?</div>';
+    var pills = '';
+    if (t.role === 'radio') pills += '<span class="pill p-radio">广播站</span>';
+    if (t.role === 'tower') pills += '<span class="pill p-tower">信号塔</span>';
+    if (t.role === 'center') pills += '<span class="pill p-center">中心板</span>';
+    if (t.evac) pills += '<span class="pill p-evac">撤离点</span>';
+    if (!pills) pills = '<span class="pill p-plain">普通区</span>';
+
+    var quiet = lay.quiet.indexOf(id) >= 0;
+    return '' +
+      '<div class="cell-top">' +
+        '<span class="cell-num" draggable="true" data-drag="' + id + '" title="拖动换位，或点击整格选中">' + id + '</span>' +
+        '<span class="cell-pills">' + pills + '</span>' +
+      '</div>' +
+      '<div class="cell-name">' + esc(t.name || '未命名') + '</div>' +
+      '<div class="cell-bottom">' +
+        '<span class="cell-sp" title="搜索点 / 物资箱位：' + t.sp + '">' + dotsHTML(t.sp) + '</span>' +
+        (quiet ? '<span class="quiet-badge">静默</span>' : '') +
+      '</div>';
+  }
+
+  function renderBoard() {
+    var lay = currentLayout();
+    boardEl.classList.toggle('quiet-mode', quietMode);
+    var html = '';
+    for (var i = 0; i < 9; i++) {
+      var id = lay.cells[i];
+      var cls = ['cell'];
+      if (id) {
+        var t = tileById(id);
+        cls.push('filled', 'theme-' + tileTheme(t));
+        if (lay.quiet.indexOf(id) >= 0) cls.push('quiet');
+      } else {
+        cls.push('empty');
+      }
+      if (pickedTileId && id !== pickedTileId) cls.push('can-drop');
+      html += '<div class="' + cls.join(' ') + '" data-idx="' + i + '" tabindex="0" role="button" aria-label="第 ' +
+        (i + 1) + ' 格">' + cellInnerHTML(id, lay) + '</div>';
+    }
+    boardEl.innerHTML = html;
+  }
+
+  function renderHint() {
+    if (quietMode) {
+      hintEl.textContent = '静默区标记中：点一块已摆好的板块，切换它的「开局静默区」标记。';
+    } else if (pickedTileId) {
+      var t = tileById(pickedTileId);
+      hintEl.textContent = '已选中 ' + pickedTileId + ' 号「' + (t ? t.name : '') + '」—— 点一个格子放下（再点一次取消）。';
+    } else {
+      hintEl.textContent = '拖动板块编号到格子上，或先点板块再点格子；点图上的板块可挪位（两块互换）。';
+    }
+  }
+
+  /* ---------------- 板块列表 ---------------- */
+
+  function renderTileList() {
+    var html = '';
+    state.tiles.forEach(function (t) {
+      var theme = tileTheme(t);
+      var chips = [
+        ['radio', '广播站', t.role === 'radio'],
+        ['tower', '信号塔', t.role === 'tower'],
+        ['center', '中心板', t.role === 'center'],
+        ['evac', '撤离点', !!t.evac]
+      ].map(function (c) {
+        return '<button type="button" class="chip ' + c[0] + (c[2] ? ' on' : '') +
+          '" data-role="' + c[0] + '" data-id="' + t.id + '">' + c[1] + '</button>';
+      }).join('');
+
+      html += '' +
+        '<div class="tile-card theme-' + theme + (pickedTileId === t.id ? ' picked' : '') + '" data-id="' + t.id + '">' +
+          '<span class="num" draggable="true" data-drag="' + t.id + '" title="点击选中，或拖到摆法图">' + t.id + '</span>' +
+          '<div class="tile-main">' +
+            '<input class="name-input" data-k="name" data-id="' + t.id + '" value="' + esc(t.name) +
+              '" placeholder="区域名称" maxlength="16" autocomplete="off">' +
+            '<div class="chips">' + chips + '</div>' +
+            '<div class="meta-row">' +
+              '<span class="sp">搜索点' +
+                '<button type="button" class="sp-btn" data-act="sp-" data-id="' + t.id + '" aria-label="减少搜索点">−</button>' +
+                '<span class="sp-val">' + t.sp + '</span>' +
+                '<button type="button" class="sp-btn" data-act="sp+" data-id="' + t.id + '" aria-label="增加搜索点">+</button>' +
+              '</span>' +
+              '<input class="note-input" data-k="note" data-id="' + t.id + '" value="' + esc(t.note || '') +
+                '" placeholder="备注（版面 / 物资箱位等）" maxlength="40" autocomplete="off">' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    });
+    tileListEl.innerHTML = html;
+  }
+
+  /* ---------------- 校验 ---------------- */
+
+  function bfs(cells, start) {
+    var dist = [Infinity, Infinity, Infinity, Infinity, Infinity, Infinity, Infinity, Infinity, Infinity];
+    if (start < 0 || !cells[start]) return dist;
+    dist[start] = 0;
+    var q = [start];
+    while (q.length) {
+      var cur = q.shift();
+      var r = Math.floor(cur / 3), c = cur % 3;
+      var nb = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]];
+      for (var k = 0; k < 4; k++) {
+        var nr = nb[k][0], nc = nb[k][1];
+        if (nr < 0 || nr > 2 || nc < 0 || nc > 2) continue;
+        var ni = nr * 3 + nc;
+        if (!cells[ni] || dist[ni] !== Infinity) continue;
+        dist[ni] = dist[cur] + 1;
+        q.push(ni);
+      }
+    }
+    return dist;
+  }
+
+  function renderChecks() {
+    var lay = currentLayout();
+    var cells = lay.cells;
+    var out = [];
+
+    var placedIds = cells.filter(function (x) { return !!x; });
+    var seen = {}, dup = false;
+    placedIds.forEach(function (id) { if (seen[id]) dup = true; seen[id] = true; });
+    if (placedIds.length < 8) out.push(['warn', '还有 ' + (8 - placedIds.length) + ' 块板块没摆上']);
+    else if (!dup) out.push(['ok', '8 块板块已摆齐']);
+    if (dup) out.push(['warn', '有板块重复摆放，请重摆']);
+
+    var centerT = null, towerT = null, radioT = null, evacTs = [];
+    state.tiles.forEach(function (t) {
+      if (t.role === 'center') centerT = t;
+      if (t.role === 'tower') towerT = t;
+      if (t.role === 'radio') radioT = t;
+      if (t.evac) evacTs.push(t);
+    });
+
+    if (!centerT) out.push(['warn', '未指定中心板']);
+    if (!towerT) out.push(['warn', '未指定信号塔']);
+    if (!radioT) out.push(['warn', '未指定广播站']);
+    if (!evacTs.length) out.push(['warn', '未指定撤离点']);
+
+    if (centerT) {
+      var ci = cells.indexOf(centerT.id);
+      if (ci < 0) {
+        out.push(['warn', '中心板（' + centerT.id + ' 号）还没摆上']);
+      } else {
+        var dist = bfs(cells, ci);
+        var specials = [];
+        if (towerT) specials.push({ t: towerT, label: '信号塔' });
+        if (radioT) specials.push({ t: radioT, label: '广播站' });
+        evacTs.forEach(function (t) { specials.push({ t: t, label: '撤离点' }); });
+
+        specials.forEach(function (sp) {
+          var idx = cells.indexOf(sp.t.id);
+          if (idx < 0) { out.push(['tip', sp.label + '（' + sp.t.id + ' 号）还没摆上']); return; }
+          var d = dist[idx];
+          if (d === Infinity) { out.push(['warn', sp.label + '（' + sp.t.id + ' 号）与中心不连通']); return; }
+          if (sp.label === '信号塔' && d === 1) {
+            out.push(['tip', '中心 → 信号塔（' + sp.t.id + ' 号）1 步 · 偏近，发信号太容易']);
+          } else {
+            out.push(['info', '中心 → ' + sp.label + '（' + sp.t.id + ' 号）' + d + ' 步']);
+          }
+        });
+
+        var placedEvacs = evacTs.filter(function (t) { return cells.indexOf(t.id) >= 0; });
+        if (placedEvacs.length === 2) {
+          var ia = cells.indexOf(placedEvacs[0].id);
+          var ib = cells.indexOf(placedEvacs[1].id);
+          var dab = dist[ib];
+          if (dab !== Infinity) out.push(['info', '两个撤离点相距 ' + dab + ' 步']);
+        }
+      }
+    }
+
+    var validQuiet = lay.quiet.filter(function (id) { return cells.indexOf(id) >= 0; });
+    if (!lay.quiet.length) {
+      out.push(['tip', '本摆法未标开局静默区']);
+    } else if (validQuiet.length > 1) {
+      out.push(['tip', '标了 ' + validQuiet.length + ' 个静默区（通常只标 1 个）']);
+    } else if (validQuiet.length === 1) {
+      var qt = tileById(validQuiet[0]);
+      out.push(['ok', '开局静默区：' + validQuiet[0] + ' 号' + (qt && qt.name ? ' ' + qt.name : '')]);
+    } else {
+      out.push(['tip', '静默区标在未摆上的板块，摆上后生效']);
+    }
+
+    checksEl.innerHTML = out.map(function (item) {
+      return '<span class="chk ' + item[0] + '">' + esc(item[1]) + '</span>';
+    }).join('');
+  }
+
+  /* ---------------- 操作 ---------------- */
+
+  function placeTile(tileId, toIdx) {
+    var cells = currentLayout().cells;
+    tileId = Number(tileId);
+    var fromIdx = cells.indexOf(tileId);
+    if (fromIdx === toIdx) return;
+    var existing = cells[toIdx];
+    cells[toIdx] = tileId;
+    if (fromIdx >= 0) cells[fromIdx] = existing || 0;
+  }
+
+  function onCellClick(idx) {
+    var lay = currentLayout();
+    var id = lay.cells[idx];
+
+    if (quietMode) {
+      if (!id) return;
+      var pos = lay.quiet.indexOf(id);
+      if (pos >= 0) lay.quiet.splice(pos, 1);
+      else lay.quiet.push(id);
+      save();
+      renderBoard();
+      renderChecks();
+      return;
+    }
+
+    if (pickedTileId) {
+      placeTile(pickedTileId, idx);
+      pickedTileId = null;
+      save();
+      renderBoard();
+      renderTileList();
+      renderChecks();
+      renderHint();
+      return;
+    }
+
+    if (id) {
+      pickedTileId = id;
+      quietMode = false;
+      syncQuietBtn();
+      renderBoard();
+      renderTileList();
+      renderHint();
+    }
+  }
+
+  function toggleRole(id, role) {
+    var t = tileById(id);
+    if (!t) return;
+    if (role === 'evac') {
+      t.evac = !t.evac;
+    } else if (t.role === role) {
+      t.role = 'none';
+    } else {
+      state.tiles.forEach(function (o) { if (o.id !== id && o.role === role) o.role = 'none'; });
+      t.role = role;
+    }
+    save();
+    renderBoard();
+    renderTileList();
+    renderChecks();
+  }
+
+  function adjustSp(id, delta) {
+    var t = tileById(id);
+    if (!t) return;
+    t.sp = Math.max(0, Math.min(6, (Number(t.sp) || 0) + delta));
+    save();
+    renderBoard();
+    renderTileList();
+    renderChecks();
+  }
+
+  /* ---------------- 事件绑定 ---------------- */
+
+  $('layoutTabs').addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab');
+    if (!btn) return;
+    currentLayoutId = btn.dataset.layout;
+    pickedTileId = null;
+    quietMode = false;
+    renderAll();
+  });
+
+  $('layoutName').addEventListener('input', function (e) {
+    currentLayout().name = e.target.value;
+    save();
+    renderTabs();
+  });
+
+  $('layoutNote').addEventListener('input', function (e) {
+    currentLayout().note = e.target.value;
+    save();
+  });
+
+  $('btnQuietMode').addEventListener('click', function () {
+    quietMode = !quietMode;
+    if (quietMode) pickedTileId = null;
+    syncQuietBtn();
+    renderBoard();
+    renderTileList();
+    renderHint();
+  });
+
+  $('btnClearLayout').addEventListener('click', function () {
+    if (!confirm('清空这张摆法图上的 8 块板块和静默区标记？')) return;
+    var lay = currentLayout();
+    lay.cells = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    lay.quiet = [];
+    pickedTileId = null;
+    save();
+    renderBoard();
+    renderChecks();
+    renderHint();
+  });
+
+  boardEl.addEventListener('click', function (e) {
+    var cell = e.target.closest('.cell');
+    if (!cell) return;
+    onCellClick(Number(cell.dataset.idx));
+  });
+
+  boardEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var cell = e.target.closest('.cell');
+    if (!cell) return;
+    e.preventDefault();
+    onCellClick(Number(cell.dataset.idx));
+  });
+
+  tileListEl.addEventListener('click', function (e) {
+    var roleBtn = e.target.closest('.chip');
+    if (roleBtn) { toggleRole(Number(roleBtn.dataset.id), roleBtn.dataset.role); return; }
+
+    var spBtn = e.target.closest('.sp-btn');
+    if (spBtn) { adjustSp(Number(spBtn.dataset.id), spBtn.dataset.act === 'sp+' ? 1 : -1); return; }
+
+    if (e.target.closest('input')) return;
+    var card = e.target.closest('.tile-card');
+    if (!card) return;
+    var id = Number(card.dataset.id);
+    if (pickedTileId === id) {
+      pickedTileId = null;
+    } else {
+      pickedTileId = id;
+      quietMode = false;
+      syncQuietBtn();
+    }
+    renderBoard();
+    renderTileList();
+    renderHint();
+  });
+
+  tileListEl.addEventListener('input', function (e) {
+    var inp = e.target.closest('input[data-k]');
+    if (!inp) return;
+    var t = tileById(inp.dataset.id);
+    if (!t) return;
+    t[inp.dataset.k] = inp.value;
+    save();
+    renderBoard();
+    renderChecks();
+  });
+
+  /* ---------------- 拖拽 ---------------- */
+
+  var dragTileId = null;
+
+  document.addEventListener('dragstart', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-drag]') : null;
+    if (!el) return;
+    dragTileId = Number(el.dataset.drag);
+    try {
+      e.dataTransfer.setData('text/plain', String(dragTileId));
+      e.dataTransfer.effectAllowed = 'move';
+    } catch (err) { /* 老浏览器忽略 */ }
+  });
+
+  document.addEventListener('dragend', function () {
+    dragTileId = null;
+    var over = document.querySelectorAll('.drag-over');
+    for (var i = 0; i < over.length; i++) over[i].classList.remove('drag-over');
+  });
+
+  boardEl.addEventListener('dragover', function (e) {
+    var cell = e.target.closest('.cell');
+    if (!cell) return;
+    e.preventDefault();
+    try { e.dataTransfer.dropEffect = 'move'; } catch (err) { /* ignore */ }
+    cell.classList.add('drag-over');
+  });
+
+  boardEl.addEventListener('dragleave', function (e) {
+    var cell = e.target.closest('.cell');
+    if (!cell) return;
+    if (!cell.contains(e.relatedTarget)) cell.classList.remove('drag-over');
+  });
+
+  boardEl.addEventListener('drop', function (e) {
+    var cell = e.target.closest('.cell');
+    if (!cell) return;
+    e.preventDefault();
+    cell.classList.remove('drag-over');
+    var id = dragTileId;
+    if (!id) {
+      try { id = Number(e.dataTransfer.getData('text/plain')); } catch (err) { id = 0; }
+    }
+    if (!id) return;
+    placeTile(id, Number(cell.dataset.idx));
+    pickedTileId = null;
+    quietMode = false;
+    save();
+    renderBoard();
+    renderTileList();
+    renderChecks();
+    renderHint();
+  });
+
+  /* ---------------- 导入 / 导出 / 重置 ---------------- */
+
+  $('btnExport').addEventListener('click', function () {
+    var data = clone(state);
+    data.exportedAt = new Date().toISOString();
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var d = new Date();
+    var stamp = '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '静默区-地图数据-' + stamp + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  $('fileImport').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var s = normalizeState(JSON.parse(String(reader.result)));
+        if (!s) throw new Error('bad shape');
+        state = s;
+        currentLayoutId = state.layouts[0].id;
+        pickedTileId = null;
+        quietMode = false;
+        save();
+        renderAll();
+      } catch (err) {
+        alert('这个 JSON 读不出来：需要本工作台导出的地图数据文件。');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  $('btnResetAll').addEventListener('click', function () {
+    if (!confirm('恢复成默认示例？当前所有修改会丢失（建议先「导出 JSON」备份）。')) return;
+    state = clone(DEFAULT_STATE);
+    currentLayoutId = state.layouts[0].id;
+    pickedTileId = null;
+    quietMode = false;
+    save();
+    renderAll();
+  });
+
+  /* ---------------- 启动 ---------------- */
+
+  function renderAll() {
+    var ok = state.layouts.some(function (l) { return l.id === currentLayoutId; });
+    if (!ok) currentLayoutId = state.layouts[0].id;
+    renderTabs();
+    renderLayoutMeta();
+    renderBoard();
+    renderTileList();
+    renderChecks();
+    renderHint();
+  }
+
+  renderAll();
+  $('saveState').textContent = '本地草稿 · 自动保存';
+})();
+</script>
+</body>
+</html>
